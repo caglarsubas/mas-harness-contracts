@@ -17,6 +17,13 @@ INPUTS = ROOT / "contracts/model-inputs"
 LOCK_SHA = "bd685478590aec63055fbfe7fd21732d5ba4279a8871779aee0d95dbfca04e62"
 BASELINE_SHA = "5c182a3b29e5f63141301ba0ea77fe66660d0b411538615cb56d5f4c05c087e2"
 LEGACY_SHA = "856b1d14e0f4d4ee84f6c4f973db412f9905559124091355bec7de85cc818080"
+# CON-TRANSPORT-001: these four offline transport files carry harness-onion's pinned bytes; every other baseline byte stays.
+TRANSPORT_SHA = {
+    "ci/network_canary.py": "1be4a837c4a5baee900db20007c4841361b8c823a1b5e521badcf28890d82099",
+    "ci/run_packet_argv.py": "915413fe551afdde7f97a4e7fe2c6c32ee65b4ba6f7c6d13ed72dd7e4afe65c9",
+    "ci/verify-offline.sh": "778cb0faf59786dc31559e5d96a399d1e3bb26a4576e0ee9ff70e1f6546bd114",
+    "ci/warm-source-isolation.sh": "f717f62fb1c9fdaec9eb594c733f25b17394bae6b90a311b9ccc08d4eaf9233b",
+}
 BEFORE = '''def _copy_generation_inputs(destination: Path) -> None:
     for relative in (
         "schemas", "openapi", "asyncapi", "src", "docs",
@@ -89,11 +96,12 @@ def test_full_predecessor_source_and_758_collected_test_identities_remain(reques
     assert baseline["commit"] == "fb365aabfd8c5560e064be5d97ff9f2bcc69c57c"
     exceptions = set(baseline["derivedPaths"]) | {"tests/golden/test_generated_contracts.py", "tests/model/test_lifecycle_contracts.py"}
     assert exceptions == {"scripts/generate_contracts.py", "scripts/check_generated.py", "generated/contract-index.json", "contracts/release-manifest.json", "tests/golden/test_generated_contracts.py", "tests/model/test_lifecycle_contracts.py"}
+    assert set(TRANSPORT_SHA) <= set(baseline["rawFileSha256"]) - exceptions
     for name, sha in baseline["rawFileSha256"].items():
         path = ROOT / name
         assert path.is_file() and not path.is_symlink(), name
         if name not in exceptions:
-            assert digest(path.read_bytes()) == sha, name
+            assert digest(path.read_bytes()) == TRANSPORT_SHA.get(name, sha), name
     predecessor = [item for item in request.session.items if not item.nodeid.startswith("tests/model_api/")]
     assert len(predecessor) == len({item.nodeid for item in predecessor}) == 758
     for item in request.session.items:
