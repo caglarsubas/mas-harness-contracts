@@ -1,0 +1,1384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json",
+  "title": "ProtocolCloudEvent",
+  "type": "object",
+  "$comment": "P61",
+  "additionalProperties": false,
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "datacontenttype",
+    "dataschema",
+    "organizationid",
+    "partitionkey",
+    "sequence",
+    "data"
+  ],
+  "properties": {
+    "specversion": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "../protocol/common.schema.json#/$defs/uuid4"
+    },
+    "source": {
+      "const": "urn:planeon:harness:execution.protocol-interoperability"
+    },
+    "type": {
+      "enum": [
+        "protocol.endpoint.verified.v1",
+        "protocol.endpoint.degraded.v1",
+        "protocol.capability.changed.v1",
+        "protocol.invocation.started.v1",
+        "protocol.invocation.completed.v1",
+        "protocol.invocation.failed.v1",
+        "protocol.invocation.outcome_unknown.v1"
+      ]
+    },
+    "subject": {
+      "$ref": "../protocol/common.schema.json#/$defs/stableId"
+    },
+    "time": {
+      "$ref": "../protocol/common.schema.json#/$defs/timestamp"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "dataschema": {
+      "const": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json"
+    },
+    "organizationid": {
+      "$ref": "../protocol/common.schema.json#/$defs/stableId"
+    },
+    "partitionkey": {
+      "$ref": "../protocol/common.schema.json#/$defs/stableId"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "data": {
+      "type": "object",
+      "$comment": "P61",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "aggregateKind",
+        "aggregateId",
+        "aggregateVersion",
+        "actor",
+        "correlationId",
+        "causationId",
+        "reasonCode",
+        "transition",
+        "resourceRefs",
+        "evidenceRefs",
+        "detail"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/protocol-event-data/v1alpha1"
+        },
+        "aggregateKind": {
+          "enum": [
+            "ProtocolEndpoint",
+            "ProtocolInvocation"
+          ]
+        },
+        "aggregateId": {
+          "$ref": "../protocol/common.schema.json#/$defs/stableId"
+        },
+        "aggregateVersion": {
+          "$ref": "../protocol/common.schema.json#/$defs/version"
+        },
+        "actor": {
+          "$ref": "../lifecycle/common.schema.json#/$defs/actor",
+          "properties": {
+            "id": {
+              "$ref": "../protocol/common.schema.json#/$defs/stableId"
+            }
+          }
+        },
+        "correlationId": {
+          "$ref": "../protocol/common.schema.json#/$defs/uuid4"
+        },
+        "causationId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "../protocol/common.schema.json#/$defs/uuid4"
+            }
+          ]
+        },
+        "reasonCode": {
+          "enum": [
+            "ACTIVATED",
+            "ADDRESS_REFUSED",
+            "CANCELLED_BY_CALLER",
+            "CANCEL_NOT_CONFIRMED",
+            "CONNECTION_LOST",
+            "DEADLINE_EXCEEDED",
+            "DISABLED_BY_REGISTRY",
+            "ENDPOINT_UNREACHABLE",
+            "ENDPOINT_WITHDRAWN",
+            "GATEWAY_RESTARTED",
+            "HEALTH_LOST",
+            "HEALTH_RESTORED",
+            "IDENTITY_MISMATCH",
+            "LOSSY_TRANSLATION",
+            "OUTPUT_INVALID",
+            "OUTPUT_TOO_LARGE",
+            "REMOTE_CANCELLED",
+            "REMOTE_ERROR",
+            "REMOTE_PROTOCOL_ERROR",
+            "RESULT_RECEIVED",
+            "REVISION_REFUSED",
+            "REVOKED_BY_REGISTRY",
+            "SENDING",
+            "VALIDATION_PASSED"
+          ]
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "enum": [
+                "ACCEPTED",
+                "ACTIVE",
+                "AUTH_REQUIRED",
+                "CANCELLED",
+                "DECLARED",
+                "DEGRADED",
+                "DISABLED",
+                "FAILED",
+                "INCOMPATIBLE",
+                "INPUT_REQUIRED",
+                "NEGOTIATING",
+                "OUTCOME_UNKNOWN",
+                "REVOKED",
+                "RUNNING",
+                "SUCCEEDED",
+                "TIMED_OUT",
+                "VALIDATING",
+                "VERIFIED"
+              ]
+            },
+            "to": {
+              "enum": [
+                "ACCEPTED",
+                "ACTIVE",
+                "AUTH_REQUIRED",
+                "CANCELLED",
+                "DECLARED",
+                "DEGRADED",
+                "DISABLED",
+                "FAILED",
+                "INCOMPATIBLE",
+                "INPUT_REQUIRED",
+                "NEGOTIATING",
+                "OUTCOME_UNKNOWN",
+                "REVOKED",
+                "RUNNING",
+                "SUCCEEDED",
+                "TIMED_OUT",
+                "VALIDATING",
+                "VERIFIED"
+              ]
+            }
+          }
+        },
+        "resourceRefs": {
+          "$comment": "P67",
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../lifecycle/common.schema.json#/$defs/resourceRef",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "protocol.capability-manifest",
+                  "policy.decision"
+                ]
+              },
+              "id": {
+                "$ref": "../protocol/common.schema.json#/$defs/stableId"
+              },
+              "digest": {
+                "$ref": "../protocol/common.schema.json#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "evidenceRefs": {
+          "$comment": "P67",
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../lifecycle/common.schema.json#/$defs/resourceRef",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "protocol.invocation-receipt"
+                ]
+              },
+              "id": {
+                "$ref": "../protocol/common.schema.json#/$defs/stableId"
+              },
+              "digest": {
+                "$ref": "../protocol/common.schema.json#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "detail": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.endpoint.verified.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolEndpoint"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "VALIDATING"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "VERIFIED"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "DEGRADED"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "ACTIVE"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "VALIDATION_PASSED",
+                  "HEALTH_RESTORED"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "protocol",
+                  "revision",
+                  "endpointVersion"
+                ],
+                "properties": {
+                  "protocol": {
+                    "$ref": "../protocol/common.schema.json#/$defs/protocol"
+                  },
+                  "revision": {
+                    "$ref": "../protocol/common.schema.json#/$defs/revision"
+                  },
+                  "endpointVersion": {
+                    "$ref": "../protocol/common.schema.json#/$defs/version"
+                  }
+                },
+                "allOf": [
+                  {
+                    "$ref": "../protocol/common.schema.json#/$defs/protocolPair"
+                  }
+                ]
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "VALIDATING"
+                        ]
+                      },
+                      "to": {
+                        "const": "VERIFIED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "VALIDATION_PASSED"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "DEGRADED"
+                        ]
+                      },
+                      "to": {
+                        "const": "ACTIVE"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "HEALTH_RESTORED"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.endpoint.degraded.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolEndpoint"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACTIVE"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "DEGRADED"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "HEALTH_LOST"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "protocol",
+                  "revision",
+                  "endpointVersion"
+                ],
+                "properties": {
+                  "protocol": {
+                    "$ref": "../protocol/common.schema.json#/$defs/protocol"
+                  },
+                  "revision": {
+                    "$ref": "../protocol/common.schema.json#/$defs/revision"
+                  },
+                  "endpointVersion": {
+                    "$ref": "../protocol/common.schema.json#/$defs/version"
+                  }
+                },
+                "allOf": [
+                  {
+                    "$ref": "../protocol/common.schema.json#/$defs/protocolPair"
+                  }
+                ]
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACTIVE"
+                        ]
+                      },
+                      "to": {
+                        "const": "DEGRADED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "HEALTH_LOST"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.capability.changed.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolEndpoint"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "VERIFIED"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "ACTIVE"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACTIVE",
+                          "DEGRADED"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "DISABLED",
+                          "REVOKED"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "ACTIVATED",
+                  "DISABLED_BY_REGISTRY",
+                  "REVOKED_BY_REGISTRY"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "previousManifestDigest",
+                  "manifestDigest",
+                  "endpointVersion"
+                ],
+                "properties": {
+                  "previousManifestDigest": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "../protocol/common.schema.json#/$defs/sha256"
+                      }
+                    ]
+                  },
+                  "manifestDigest": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "../protocol/common.schema.json#/$defs/sha256"
+                      }
+                    ]
+                  },
+                  "endpointVersion": {
+                    "$ref": "../protocol/common.schema.json#/$defs/version"
+                  }
+                }
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "VERIFIED"
+                        ]
+                      },
+                      "to": {
+                        "const": "ACTIVE"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "ACTIVATED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "manifestDigest": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACTIVE",
+                          "DEGRADED"
+                        ]
+                      },
+                      "to": {
+                        "const": "DISABLED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "DISABLED_BY_REGISTRY"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "previousManifestDigest": {
+                        "type": "string"
+                      },
+                      "manifestDigest": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACTIVE",
+                          "DEGRADED"
+                        ]
+                      },
+                      "to": {
+                        "const": "REVOKED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "REVOKED_BY_REGISTRY"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "previousManifestDigest": {
+                        "type": "string"
+                      },
+                      "manifestDigest": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.invocation.started.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolInvocation"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "NEGOTIATING"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "SENDING"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "capabilityId",
+                  "attempts"
+                ],
+                "properties": {
+                  "capabilityId": {
+                    "$ref": "../protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "attempts": {
+                    "const": 1
+                  }
+                }
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "NEGOTIATING"
+                        ]
+                      },
+                      "to": {
+                        "const": "RUNNING"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "SENDING"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.invocation.completed.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolInvocation"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "SUCCEEDED"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "RESULT_RECEIVED"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "capabilityId",
+                  "attempts"
+                ],
+                "properties": {
+                  "capabilityId": {
+                    "$ref": "../protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "attempts": {
+                    "$ref": "../protocol/common.schema.json#/$defs/attempts"
+                  }
+                }
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "const": "SUCCEEDED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "RESULT_RECEIVED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "attempts": {
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.invocation.failed.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolInvocation"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACCEPTED",
+                          "NEGOTIATING",
+                          "RUNNING",
+                          "INPUT_REQUIRED",
+                          "AUTH_REQUIRED"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "FAILED",
+                          "TIMED_OUT",
+                          "CANCELLED"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "ADDRESS_REFUSED",
+                  "IDENTITY_MISMATCH",
+                  "REVISION_REFUSED",
+                  "ENDPOINT_UNREACHABLE",
+                  "GATEWAY_RESTARTED",
+                  "ENDPOINT_WITHDRAWN",
+                  "REMOTE_ERROR",
+                  "REMOTE_PROTOCOL_ERROR",
+                  "REMOTE_CANCELLED",
+                  "OUTPUT_INVALID",
+                  "OUTPUT_TOO_LARGE",
+                  "LOSSY_TRANSLATION",
+                  "DEADLINE_EXCEEDED",
+                  "CANCELLED_BY_CALLER"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "capabilityId",
+                  "attempts",
+                  "remoteExecution",
+                  "remoteCancel"
+                ],
+                "properties": {
+                  "capabilityId": {
+                    "$ref": "../protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "attempts": {
+                    "$ref": "../protocol/common.schema.json#/$defs/attempts"
+                  },
+                  "remoteExecution": {
+                    "$ref": "../protocol/common.schema.json#/$defs/remoteExecution"
+                  },
+                  "remoteCancel": {
+                    "$ref": "../protocol/common.schema.json#/$defs/remoteCancel"
+                  }
+                }
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACCEPTED",
+                          "NEGOTIATING"
+                        ]
+                      },
+                      "to": {
+                        "const": "FAILED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "ADDRESS_REFUSED",
+                      "IDENTITY_MISMATCH",
+                      "REVISION_REFUSED",
+                      "ENDPOINT_UNREACHABLE",
+                      "GATEWAY_RESTARTED",
+                      "ENDPOINT_WITHDRAWN"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "NOT_SENT"
+                      },
+                      "attempts": {
+                        "const": 0
+                      },
+                      "remoteCancel": {
+                        "const": "NOT_REQUESTED"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACCEPTED",
+                          "NEGOTIATING"
+                        ]
+                      },
+                      "to": {
+                        "const": "TIMED_OUT"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "DEADLINE_EXCEEDED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "NOT_SENT"
+                      },
+                      "attempts": {
+                        "const": 0
+                      },
+                      "remoteCancel": {
+                        "const": "NOT_REQUESTED"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "ACCEPTED",
+                          "NEGOTIATING"
+                        ]
+                      },
+                      "to": {
+                        "const": "CANCELLED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "CANCELLED_BY_CALLER"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "NOT_SENT"
+                      },
+                      "attempts": {
+                        "const": 0
+                      },
+                      "remoteCancel": {
+                        "const": "NOT_REQUESTED"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "const": "FAILED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "REMOTE_ERROR",
+                      "REMOTE_PROTOCOL_ERROR",
+                      "REMOTE_CANCELLED",
+                      "OUTPUT_INVALID",
+                      "OUTPUT_TOO_LARGE",
+                      "LOSSY_TRANSLATION"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "ANSWERED"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "NOT_REQUESTED",
+                          "REFUSED",
+                          "NOT_SUPPORTED",
+                          "NO_ANSWER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING",
+                          "INPUT_REQUIRED",
+                          "AUTH_REQUIRED"
+                        ]
+                      },
+                      "to": {
+                        "const": "TIMED_OUT"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "DEADLINE_EXCEEDED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "ANSWERED"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "NOT_REQUESTED",
+                          "REFUSED",
+                          "NOT_SUPPORTED",
+                          "NO_ANSWER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING",
+                          "INPUT_REQUIRED",
+                          "AUTH_REQUIRED"
+                        ]
+                      },
+                      "to": {
+                        "const": "CANCELLED"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "CANCELLED_BY_CALLER"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "ANSWERED"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "ACKNOWLEDGED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P60",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "protocol.invocation.outcome_unknown.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "aggregateKind": {
+                "const": "ProtocolInvocation"
+              },
+              "transition": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "enum": [
+                          "OUTCOME_UNKNOWN"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "reasonCode": {
+                "enum": [
+                  "CONNECTION_LOST",
+                  "DEADLINE_EXCEEDED",
+                  "CANCEL_NOT_CONFIRMED",
+                  "GATEWAY_RESTARTED",
+                  "ENDPOINT_WITHDRAWN"
+                ]
+              },
+              "detail": {
+                "type": "object",
+                "$comment": "P60",
+                "additionalProperties": false,
+                "required": [
+                  "capabilityId",
+                  "attempts",
+                  "remoteExecution",
+                  "remoteCancel"
+                ],
+                "properties": {
+                  "capabilityId": {
+                    "$ref": "../protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "attempts": {
+                    "$ref": "../protocol/common.schema.json#/$defs/attempts"
+                  },
+                  "remoteExecution": {
+                    "const": "POSSIBLE"
+                  },
+                  "remoteCancel": {
+                    "$ref": "../protocol/common.schema.json#/$defs/remoteCancel"
+                  }
+                }
+              }
+            },
+            "$comment": "P60",
+            "anyOf": [
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "const": "OUTCOME_UNKNOWN"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "CONNECTION_LOST",
+                      "GATEWAY_RESTARTED",
+                      "ENDPOINT_WITHDRAWN"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "POSSIBLE"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "NOT_REQUESTED",
+                          "REFUSED",
+                          "NOT_SUPPORTED",
+                          "NO_ANSWER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "const": "OUTCOME_UNKNOWN"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "CANCEL_NOT_CONFIRMED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "POSSIBLE"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "REFUSED",
+                          "NOT_SUPPORTED",
+                          "NO_ANSWER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "transition": {
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "RUNNING"
+                        ]
+                      },
+                      "to": {
+                        "const": "OUTCOME_UNKNOWN"
+                      }
+                    }
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "DEADLINE_EXCEEDED"
+                    ]
+                  },
+                  "detail": {
+                    "properties": {
+                      "remoteExecution": {
+                        "const": "POSSIBLE"
+                      },
+                      "attempts": {
+                        "minimum": 1
+                      },
+                      "remoteCancel": {
+                        "enum": [
+                          "NOT_REQUESTED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Planeon Harness Protocol Gateway Events",
+    "version": "0.1.0",
+    "description": "Broker-neutral, tenant-partitioned CloudEvents 1.0 contracts without content. No transport or hosted broker is selected by this document.",
+    "license": {
+      "name": "Apache-2.0"
+    }
+  },
+  "defaultContentType": "application/json",
+  "channels": {
+    "protocolEndpointVerified": {
+      "address": "protocol.endpoint.verified.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolEndpointDegraded": {
+      "address": "protocol.endpoint.degraded.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolCapabilityChanged": {
+      "address": "protocol.capability.changed.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolInvocationStarted": {
+      "address": "protocol.invocation.started.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolInvocationCompleted": {
+      "address": "protocol.invocation.completed.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolInvocationFailed": {
+      "address": "protocol.invocation.failed.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    },
+    "protocolInvocationOutcomeUnknown": {
+      "address": "protocol.invocation.outcome_unknown.v1",
+      "messages": {
+        "event": {
+          "$ref": "#/components/messages/ProtocolCloudEvent"
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveProtocolEndpointVerified": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolEndpointVerified"
+      }
+    },
+    "receiveProtocolEndpointDegraded": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolEndpointDegraded"
+      }
+    },
+    "receiveProtocolCapabilityChanged": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolCapabilityChanged"
+      }
+    },
+    "receiveProtocolInvocationStarted": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolInvocationStarted"
+      }
+    },
+    "receiveProtocolInvocationCompleted": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolInvocationCompleted"
+      }
+    },
+    "receiveProtocolInvocationFailed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolInvocationFailed"
+      }
+    },
+    "receiveProtocolInvocationOutcomeUnknown": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/protocolInvocationOutcomeUnknown"
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "ProtocolCloudEvent": {
+        "name": "ProtocolCloudEvent",
+        "title": "Protocol gateway CloudEvent without content",
+        "contentType": "application/json",
+        "payload": {
+          "$ref": "../schemas/v1alpha1/events/protocol-cloud-event.schema.json"
+        }
+      }
+    }
+  }
+}

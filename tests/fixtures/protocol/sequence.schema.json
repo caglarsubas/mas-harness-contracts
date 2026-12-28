@@ -1,0 +1,1429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/fixtures/protocol/sequence.schema.json",
+  "title": "ProtocolSequence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "text",
+    "expect",
+    "start",
+    "steps"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[GB][0-9]{2,3}(?![\\s\\S])"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "expect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "result"
+          ],
+          "properties": {
+            "result": {
+              "const": "ACCEPT"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "result",
+            "rule"
+          ],
+          "properties": {
+            "result": {
+              "const": "REFUSE"
+            },
+            "rule": {
+              "type": "string",
+              "pattern": "^P[0-9]{2}(?![\\s\\S])"
+            }
+          }
+        }
+      ]
+    },
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endpoints"
+      ],
+      "properties": {
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "organizationId",
+              "endpointId",
+              "version",
+              "state",
+              "active",
+              "manifestDigest",
+              "timeoutSeconds",
+              "maxConcurrency",
+              "capabilities"
+            ],
+            "properties": {
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "endpointId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "version": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+              },
+              "state": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointState"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "manifestDigest": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+              },
+              "timeoutSeconds": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/timeoutSeconds"
+              },
+              "maxConcurrency": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/maxConcurrency"
+              },
+              "capabilities": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "capabilityId",
+                    "sideEffect"
+                  ],
+                  "properties": {
+                    "capabilityId": {
+                      "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                    },
+                    "sideEffect": {
+                      "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sideEffect"
+                    }
+                  }
+                }
+              },
+              "protocol": {
+                "enum": [
+                  "mcp",
+                  "a2a"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "register"
+              },
+              "target": {
+                "type": "null"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128
+              },
+              "correlationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "bodyDigest": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "endpointId",
+                  "manifestDigest",
+                  "timeoutSeconds",
+                  "maxConcurrency",
+                  "capabilities"
+                ],
+                "properties": {
+                  "endpointId": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "manifestDigest": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                  },
+                  "timeoutSeconds": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/timeoutSeconds"
+                  },
+                  "maxConcurrency": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/maxConcurrency"
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "capabilityId",
+                        "sideEffect"
+                      ],
+                      "properties": {
+                        "capabilityId": {
+                          "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                        },
+                        "sideEffect": {
+                          "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sideEffect"
+                        }
+                      }
+                    }
+                  },
+                  "protocol": {
+                    "enum": [
+                      "mcp",
+                      "a2a"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "read-endpoint"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "null"
+              },
+              "correlationId": {
+                "type": "null"
+              },
+              "bodyDigest": {
+                "type": "null"
+              },
+              "body": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "validate"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128
+              },
+              "correlationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "bodyDigest": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "activate"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128
+              },
+              "correlationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "bodyDigest": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "manifestDigest"
+                ],
+                "properties": {
+                  "version": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                  },
+                  "manifestDigest": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "list"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "null"
+              },
+              "correlationId": {
+                "type": "null"
+              },
+              "bodyDigest": {
+                "type": "null"
+              },
+              "body": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "invoke"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128
+              },
+              "correlationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "bodyDigest": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "invocationId",
+                  "manifestDigest",
+                  "deadline"
+                ],
+                "properties": {
+                  "invocationId": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                  },
+                  "manifestDigest": {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                  },
+                  "deadline": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "cancel"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128
+              },
+              "correlationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "bodyDigest": {
+                "type": "null"
+              },
+              "body": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "organizationId",
+              "route",
+              "target",
+              "key",
+              "correlationId",
+              "bodyDigest",
+              "body"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "request"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "route": {
+                "const": "read-invocation"
+              },
+              "target": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "key": {
+                "type": "null"
+              },
+              "correlationId": {
+                "type": "null"
+              },
+              "bodyDigest": {
+                "type": "null"
+              },
+              "body": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "result"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "policy"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "result": {
+                "enum": [
+                  "ALLOW",
+                  "DENY",
+                  "UNAVAILABLE"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "limits"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "limits"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "limits": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "enum": [
+                      404,
+                      409,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "autonomyLevel",
+                      "delegationDepth"
+                    ],
+                    "properties": {
+                      "autonomyLevel": {
+                        "enum": [
+                          "observe",
+                          "recommend",
+                          "approve-before-act",
+                          "bounded-autonomous"
+                        ]
+                      },
+                      "delegationDepth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "invocation",
+              "endpoint",
+              "event"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "stored"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "invocation": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "invocationId",
+                      "state",
+                      "reasonCode",
+                      "attempts",
+                      "remoteExecution",
+                      "remoteCancel",
+                      "outputDigest",
+                      "correlationId"
+                    ],
+                    "properties": {
+                      "invocationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "state": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/invocationState"
+                      },
+                      "reasonCode": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/invocationReason"
+                          }
+                        ]
+                      },
+                      "attempts": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "remoteExecution": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/remoteExecution"
+                      },
+                      "remoteCancel": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/remoteCancel"
+                      },
+                      "outputDigest": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                          }
+                        ]
+                      },
+                      "correlationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+                      }
+                    }
+                  }
+                ]
+              },
+              "endpoint": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "endpointId",
+                      "version",
+                      "state",
+                      "reasonCode",
+                      "lostSemantics",
+                      "activeVersion"
+                    ],
+                    "properties": {
+                      "endpointId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "version": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                      },
+                      "state": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointState"
+                      },
+                      "reasonCode": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointReason"
+                          }
+                        ]
+                      },
+                      "lostSemantics": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/lostSemantics"
+                          }
+                        ]
+                      },
+                      "activeVersion": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "event": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "type",
+                      "organizationId",
+                      "partitionKey",
+                      "subject",
+                      "sequence",
+                      "from",
+                      "to",
+                      "reasonCode",
+                      "correlationId"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+                      },
+                      "type": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json#/properties/type"
+                      },
+                      "organizationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "partitionKey": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "subject": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "sequence": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "from": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json#/properties/data/properties/transition/properties/from"
+                      },
+                      "to": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json#/properties/data/properties/transition/properties/to"
+                      },
+                      "reasonCode": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/events/protocol-cloud-event.schema.json#/properties/data/properties/reasonCode"
+                      },
+                      "correlationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "invocationId",
+              "what",
+              "attempt"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "sent"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "invocationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "what": {
+                "enum": [
+                  "CALL",
+                  "CANCEL",
+                  "CANCEL_BY_CLOSING"
+                ]
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "invocationId",
+              "attempt",
+              "what",
+              "outputDigest",
+              "outputBytes",
+              "unknownPart"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "far"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "invocationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "what": {
+                "enum": [
+                  "RESULT",
+                  "RESULT_INVALID",
+                  "ERROR",
+                  "PROTOCOL_ERROR",
+                  "UNRELATED",
+                  "PROGRESS",
+                  "INPUT_REQUEST",
+                  "AUTH_REQUEST",
+                  "CANCEL_RECEIVED",
+                  "CANCEL_CONFIRMED",
+                  "CANCEL_REFUSED",
+                  "CANCEL_NOT_SUPPORTED"
+                ]
+              },
+              "outputDigest": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                  }
+                ]
+              },
+              "outputBytes": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "unknownPart": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "invocationId",
+              "attempt"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "lost"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "invocationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "restart"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "hangup"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "ref",
+              "status",
+              "code",
+              "invocation",
+              "endpoint",
+              "hasOutput"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "answer"
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,15}(?![\\s\\S])"
+              },
+              "status": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 599
+              },
+              "code": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z_]{0,63}(?![\\s\\S])"
+                  }
+                ]
+              },
+              "invocation": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "invocationId",
+                      "state",
+                      "reasonCode",
+                      "attempts",
+                      "remoteExecution",
+                      "remoteCancel",
+                      "outputDigest",
+                      "correlationId"
+                    ],
+                    "properties": {
+                      "invocationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "state": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/invocationState"
+                      },
+                      "reasonCode": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/invocationReason"
+                          }
+                        ]
+                      },
+                      "attempts": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "remoteExecution": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/remoteExecution"
+                      },
+                      "remoteCancel": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/remoteCancel"
+                      },
+                      "outputDigest": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/sha256"
+                          }
+                        ]
+                      },
+                      "correlationId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+                      }
+                    }
+                  }
+                ]
+              },
+              "endpoint": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "endpointId",
+                      "version",
+                      "state",
+                      "reasonCode",
+                      "lostSemantics",
+                      "activeVersion"
+                    ],
+                    "properties": {
+                      "endpointId": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+                      },
+                      "version": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                      },
+                      "state": {
+                        "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointState"
+                      },
+                      "reasonCode": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointReason"
+                          }
+                        ]
+                      },
+                      "lostSemantics": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/lostSemantics"
+                          }
+                        ]
+                      },
+                      "activeVersion": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "hasOutput": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "endpointId",
+              "what"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "registry"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "endpointId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "what": {
+                "enum": [
+                  "RELEASED",
+                  "DISABLED",
+                  "REVOKED"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "endpointId",
+              "what"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "health"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "endpointId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "what": {
+                "enum": [
+                  "LOST",
+                  "RESTORED"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "endpointId",
+              "version",
+              "reason",
+              "lostSemantics"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "validated"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "endpointId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "version": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/version"
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/endpointReason"
+                  }
+                ]
+              },
+              "lostSemantics": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/lostSemantics"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "kind",
+              "organizationId",
+              "eventId",
+              "applied"
+            ],
+            "properties": {
+              "t": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "const": "delivered"
+              },
+              "organizationId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/stableId"
+              },
+              "eventId": {
+                "$ref": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json#/$defs/uuid4"
+              },
+              "applied": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

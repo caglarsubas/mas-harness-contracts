@@ -1,0 +1,687 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Planeon Harness Protocol Gateway API",
+    "version": "0.1.0",
+    "description": "Source contract only: no running gateway, no authority and no protocol text. The rules are in docs/protocol-api.md.",
+    "license": {
+      "name": "Apache-2.0"
+    }
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "paths": {
+    "/protocol/v1/endpoints": {
+      "post": {
+        "operationId": "registerProtocolEndpoint",
+        "description": "Registers an endpoint, or a new version of a known one. The organization comes from the workload identity.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "endpoint:register",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Correlation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/protocol/endpoint-registration.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registered, DECLARED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/endpoint.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/endpoints/{endpointId}": {
+      "get": {
+        "operationId": "getProtocolEndpoint",
+        "description": "The newest version of the endpoint; activeVersion names the one that takes calls.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": [
+          "endpoint:register",
+          "endpoint:approve",
+          "capability:discover",
+          "capability:invoke"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EndpointId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The endpoint record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/endpoint.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/endpoints/{endpointId}:validate": {
+      "post": {
+        "operationId": "validateProtocolEndpoint",
+        "description": "Starts the validation of the version named; the answer shows that version. Read the result by the GET route.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "endpoint:register",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EndpointId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Correlation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/protocol/validate-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "VALIDATING",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/endpoint.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/endpoints/{endpointId}:activate": {
+      "post": {
+        "operationId": "activateProtocolEndpoint",
+        "description": "Activates one verified version with one manifest digest, in one step. The answer shows that version.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "endpoint:approve",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EndpointId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Correlation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/protocol/activate-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ACTIVE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/endpoint.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/endpoints/{endpointId}/capabilities": {
+      "get": {
+        "operationId": "listProtocolCapabilities",
+        "description": "The frozen manifest of the active version, whole, also what allowedCapabilities does not name. Without an ACTIVE or DEGRADED version: 409 ENDPOINT_NOT_ACTIVE.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "capability:discover",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EndpointId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The manifest and its digest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/capability-list.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/capabilities/{capabilityId}:invoke": {
+      "post": {
+        "operationId": "invokeProtocolCapability",
+        "description": "Runs one call and holds until it has ended or is at rest. The output is given once, in this answer.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "capability:invoke",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CapabilityId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Correlation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/protocol/invoke-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The call has ended or is at rest; also the answer to a replay of such a call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/invoke-response.schema.json"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Only for a replay while the first call is still open: the record as it stands, at once, without output",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/invoke-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        }
+      }
+    },
+    "/protocol/v1/invocations/{invocationId}:cancel": {
+      "post": {
+        "operationId": "cancelProtocolInvocation",
+        "description": "Asks for a cancel. It has no body. The answer shows the record.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "capability:invoke",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InvocationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Correlation"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The call has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/invocation.schema.json"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The call is RUNNING or at rest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/invocation.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/protocol/v1/invocations/{invocationId}": {
+      "get": {
+        "operationId": "getProtocolInvocation",
+        "description": "The record, never the output. It is kept for at least 24 hours after the call has ended: a number of this contract's own.",
+        "security": [
+          {
+            "workloadIdentity": []
+          }
+        ],
+        "x-harness-role": "capability:invoke",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InvocationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invocation record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/protocol/invocation.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "workloadIdentity": {
+        "type": "mutualTLS",
+        "description": "Workload identity. The organization is read from it and from nowhere else."
+      }
+    },
+    "parameters": {
+      "EndpointId": {
+        "name": "endpointId",
+        "in": "path",
+        "required": true,
+        "description": "Endpoint, unique in the organization only",
+        "schema": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+(?![\\s\\S])"
+        }
+      },
+      "CapabilityId": {
+        "name": "capabilityId",
+        "in": "path",
+        "required": true,
+        "description": "Capability. It belongs to one endpoint of the organization, the first that activated it.",
+        "schema": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+(?![\\s\\S])"
+        }
+      },
+      "InvocationId": {
+        "name": "invocationId",
+        "in": "path",
+        "required": true,
+        "description": "Chosen by the caller, unique in the organization",
+        "schema": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+(?![\\s\\S])"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "One key for one request. Only its digest is stored.",
+        "schema": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[!-~]+(?![\\s\\S])"
+        },
+        "x-rule": "P07"
+      },
+      "Correlation": {
+        "name": "X-Harness-Correlation",
+        "in": "header",
+        "required": true,
+        "description": "A label for the record and the events, never an authority.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "x-rule": "P03"
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http400"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http401"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http403"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http404"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http409"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http422"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http429"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "required": true,
+            "x-rule": "P59",
+            "description": "Whole seconds. No licence to retry by itself.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "Closed error. It says nothing about a call: read route getProtocolInvocation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http500"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http503"
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "Closed error; no remote text. This request sent nothing to the far side; about a call that was admitted before it says nothing: read the record.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/protocol/error.schema.json#/$defs/http504"
+            }
+          }
+        }
+      }
+    }
+  }
+}

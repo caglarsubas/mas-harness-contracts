@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/validate-request.schema.json",
+  "title": "ProtocolValidateRequest",
+  "type": "object",
+  "$comment": "P01 P18",
+  "additionalProperties": false,
+  "required": [
+    "endpointVersion"
+  ],
+  "properties": {
+    "endpointVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    }
+  }
+}

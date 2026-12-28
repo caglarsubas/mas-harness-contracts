@@ -31,12 +31,20 @@ AFTER = '''    assert {
         "trust.openapi.json",
     } <= {path.name for path in paths}
 '''
+# CON-PROTOCOL-001 adds one schema under schemas/v1alpha1/events/; nothing else in that file may change.
+COUNT_BEFORE = "    assert len(paths) == 16\n"
+COUNT_AFTER = "    assert len(paths) == 17\n"
+
+
+def amended(baseline):
+    assert baseline.count(COUNT_BEFORE.encode()) == 1
+    return baseline.replace(BEFORE.encode(), AFTER.encode(), 1).replace(COUNT_BEFORE.encode(), COUNT_AFTER.encode(), 1)
 
 
 def require_exact_edit(baseline, candidate):
     assert hashlib.sha256(baseline).hexdigest() == BASELINE_SHA
     assert baseline.count(BEFORE.encode()) == 1
-    assert candidate == baseline.replace(BEFORE.encode(), AFTER.encode(), 1)
+    assert candidate == amended(baseline)
 
 
 def test_exact_inventory_predicate_and_all_other_legacy_bytes():
@@ -52,10 +60,10 @@ def test_exact_inventory_predicate_and_all_other_legacy_bytes():
     assert hashlib.sha256(suffix).hexdigest() == "78f47b8448f38306e02f88e215e77e6e5161e675d75f8ee4a886479af91d7b8c"
 
 
-@pytest.mark.parametrize("mutation", ["prefix", "suffix", "fixed-six", "omit-required", "skip-file", "version", "servers", "paths", "refs"])
+@pytest.mark.parametrize("mutation", ["prefix", "suffix", "fixed-six", "omit-required", "skip-file", "version", "servers", "paths", "refs", "schema-count"])
 def test_inventory_authority_rejects_other_changes(mutation):
     baseline = (INPUTS / "test_lifecycle_contracts.before.txt").read_bytes()
-    candidate = baseline.replace(BEFORE.encode(), AFTER.encode(), 1)
+    candidate = amended(baseline)
     if mutation == "prefix":
         candidate = b"# changed\n" + candidate
     elif mutation == "suffix":
@@ -66,6 +74,8 @@ def test_inventory_authority_rejects_other_changes(mutation):
         candidate = candidate.replace(b'        "trust.openapi.json",\n', b"")
     elif mutation == "skip-file":
         candidate = candidate.replace(b"for path in paths:", b"for path in paths[:5]:")
+    elif mutation == "schema-count":
+        candidate = candidate.replace(b"len(paths) == 17", b"len(paths) >= 16")
     else:
         needle = {"version": b'assert document["openapi"] == "3.1.1"',
                   "servers": b'assert "servers" not in document',

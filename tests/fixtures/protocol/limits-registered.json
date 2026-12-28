@@ -1,0 +1,3405 @@
+{
+ "sequences": [
+  {
+   "id": "G340",
+   "text": "P83 \"A call to an mcp endpoint counts as no hand-over\": version 1 is registered as mcp; depth 0 is enough",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:af398fd93b114526cda8b247bf3e9f336bdbca804f47e9fe038e92f6bbd28b50",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "G341",
+   "text": "P83 \"A call to an a2a endpoint hands a task on and needs a delegationDepth of 1 or more\": version 1 is registered as a2a; depth 1",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:96389670ff6b4154a801938c41900878e4caab360a13d4fd10f5d793eea227ef",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 1
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "G342",
+   "text": "P83 \"Limits too low: 403 POLICY_DENIED\": version 1 is registered as a2a; depth 0",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:96389670ff6b4154a801938c41900878e4caab360a13d4fd10f5d793eea227ef",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 403,
+     "code": "POLICY_DENIED",
+     "invocation": null,
+     "endpoint": null,
+     "hasOutput": false
+    }
+   ]
+  },
+  {
+   "id": "G343",
+   "text": "P83 \"A call to an a2a endpoint hands a task on and needs a delegationDepth of 1 or more\": version 1 is mcp, version 2 is registered as a2a and activated; depth 1",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": [
+     {
+      "organizationId": "org.alpha",
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "active": true,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:684335cd4340b2bab35ca57601335005ecf286dc18c8701568dbd8520e684f05",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:153c2c012c98e3d97478f7290196cf40ad5e66090c799c86f780a2879ffa8210",
+     "body": {
+      "version": 2
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 2,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "e37ffd37-9e8e-421c-aab3-613bb99d6ba9",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 3,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:89c4b6d04f77b428b702b5de754f67aae898535e522e18dacfe39dd3585889b2",
+     "body": {
+      "version": 2,
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "event": {
+      "id": "ae8fadcc-da80-4073-aaf2-9c1102b69d35",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 4,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:34040fd56e495d91017a4a086f06fd3affb6044134c5bc5f3bf6ab41e9fa9272",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 1
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "G344",
+   "text": "P83 \"Limits too low: 403 POLICY_DENIED\": version 1 is mcp, version 2 is registered as a2a and activated; depth 0 is refused",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": [
+     {
+      "organizationId": "org.alpha",
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "active": true,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:684335cd4340b2bab35ca57601335005ecf286dc18c8701568dbd8520e684f05",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:153c2c012c98e3d97478f7290196cf40ad5e66090c799c86f780a2879ffa8210",
+     "body": {
+      "version": 2
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 2,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "e37ffd37-9e8e-421c-aab3-613bb99d6ba9",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 3,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:89c4b6d04f77b428b702b5de754f67aae898535e522e18dacfe39dd3585889b2",
+     "body": {
+      "version": 2,
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "event": {
+      "id": "ae8fadcc-da80-4073-aaf2-9c1102b69d35",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 4,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:34040fd56e495d91017a4a086f06fd3affb6044134c5bc5f3bf6ab41e9fa9272",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 403,
+     "code": "POLICY_DENIED",
+     "invocation": null,
+     "endpoint": null,
+     "hasOutput": false
+    }
+   ]
+  },
+  {
+   "id": "G345",
+   "text": "P83 \"A call to an mcp endpoint counts as no hand-over\": version 1 is mcp, version 2 is registered as a2a and not activated; depth 0 is enough",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": [
+     {
+      "organizationId": "org.alpha",
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "active": true,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:684335cd4340b2bab35ca57601335005ecf286dc18c8701568dbd8520e684f05",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "G346",
+   "text": "P83 \"The checker looks at P83 only where it is named\": version 1 is registered without a protocol; no limits: silence breaks no rule",
+   "expect": {
+    "result": "ACCEPT"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:9dce6cd6b739740ca09da64427542c7a006bfabfd5bcad948af748595fa43aae",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ]
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "B340",
+   "text": "P83 \"Nothing is stored for a new call before governance has given the caller's current limits and they allow the call\": version 1 is registered as mcp; admitted without any limits",
+   "expect": {
+    "result": "REFUSE",
+    "rule": "P83"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:af398fd93b114526cda8b247bf3e9f336bdbca804f47e9fe038e92f6bbd28b50",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "B341",
+   "text": "P83 \"A call to an a2a endpoint hands a task on and needs a delegationDepth of 1 or more\": version 1 is registered as a2a; depth 0 is admitted",
+   "expect": {
+    "result": "REFUSE",
+    "rule": "P83"
+   },
+   "start": {
+    "endpoints": []
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:96389670ff6b4154a801938c41900878e4caab360a13d4fd10f5d793eea227ef",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:1e8c480e75ce4da4d1e65c4902a8e5f272838085d6b6c3bce46b763a171eb795",
+     "body": {
+      "version": 1
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 1,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": null
+     },
+     "event": {
+      "id": "809cd5f7-29b1-47b7-a3cb-32dbacfdeaae",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 1,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:8e6fef1115cb9617c291363fd5ba1a76948a29d431331d920174037418e670d3",
+     "body": {
+      "version": 1,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "0d841d36-762c-4dc9-a0ec-44d4b7e42648",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 2,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:6b961e2051f45cb410355f90a708f9ff3304558950e0d1b1c2e890fc182ded27",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  },
+  {
+   "id": "B342",
+   "text": "P83 \"A call to an a2a endpoint hands a task on and needs a delegationDepth of 1 or more\": version 2 is registered as a2a and activated; depth 0, as for version 1 (mcp), is admitted",
+   "expect": {
+    "result": "REFUSE",
+    "rule": "P83"
+   },
+   "start": {
+    "endpoints": [
+     {
+      "organizationId": "org.alpha",
+      "endpointId": "endpoint.search",
+      "version": 1,
+      "state": "ACTIVE",
+      "active": true,
+      "manifestDigest": "sha256:095e2178ce5ba5f6c1b0186254ff7f8aed333db87b9fd35495921a4dbb193e26",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "mcp"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "kind": "request",
+     "ref": "r1",
+     "organizationId": "org.alpha",
+     "route": "register",
+     "target": null,
+     "key": "key-0000000000000001",
+     "correlationId": "6de80433-3eff-4e5a-ab93-3410e884f935",
+     "bodyDigest": "sha256:684335cd4340b2bab35ca57601335005ecf286dc18c8701568dbd8520e684f05",
+     "body": {
+      "endpointId": "endpoint.search",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "timeoutSeconds": 60,
+      "maxConcurrency": 4,
+      "capabilities": [
+       {
+        "capabilityId": "capability.search",
+        "sideEffect": "NONE"
+       }
+      ],
+      "protocol": "a2a"
+     }
+    },
+    {
+     "t": 10,
+     "kind": "policy",
+     "ref": "r1",
+     "result": "ALLOW"
+    },
+    {
+     "t": 20,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 30,
+     "kind": "answer",
+     "ref": "r1",
+     "status": 201,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "DECLARED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 100,
+     "kind": "request",
+     "ref": "r2",
+     "organizationId": "org.alpha",
+     "route": "validate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000002",
+     "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1",
+     "bodyDigest": "sha256:153c2c012c98e3d97478f7290196cf40ad5e66090c799c86f780a2879ffa8210",
+     "body": {
+      "version": 2
+     }
+    },
+    {
+     "t": 110,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": null
+    },
+    {
+     "t": 120,
+     "kind": "answer",
+     "ref": "r2",
+     "status": 202,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VALIDATING",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 500,
+     "kind": "validated",
+     "organizationId": "org.alpha",
+     "endpointId": "endpoint.search",
+     "version": 2,
+     "reason": null,
+     "lostSemantics": null
+    },
+    {
+     "t": 510,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "VERIFIED",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 1
+     },
+     "event": {
+      "id": "e37ffd37-9e8e-421c-aab3-613bb99d6ba9",
+      "type": "protocol.endpoint.verified.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 3,
+      "from": "VALIDATING",
+      "to": "VERIFIED",
+      "reasonCode": "VALIDATION_PASSED",
+      "correlationId": "44f915d0-2eeb-490c-a419-74d5e81093d1"
+     }
+    },
+    {
+     "t": 600,
+     "kind": "request",
+     "ref": "r3",
+     "organizationId": "org.alpha",
+     "route": "activate",
+     "target": "endpoint.search",
+     "key": "key-0000000000000003",
+     "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae",
+     "bodyDigest": "sha256:89c4b6d04f77b428b702b5de754f67aae898535e522e18dacfe39dd3585889b2",
+     "body": {
+      "version": 2,
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd"
+     }
+    },
+    {
+     "t": 610,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "event": {
+      "id": "ae8fadcc-da80-4073-aaf2-9c1102b69d35",
+      "type": "protocol.capability.changed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "endpoint.search",
+      "sequence": 4,
+      "from": "VERIFIED",
+      "to": "ACTIVE",
+      "reasonCode": "ACTIVATED",
+      "correlationId": "4b2b126a-013d-47f4-a98e-b99539e617ae"
+     }
+    },
+    {
+     "t": 620,
+     "kind": "answer",
+     "ref": "r3",
+     "status": 200,
+     "code": null,
+     "invocation": null,
+     "endpoint": {
+      "endpointId": "endpoint.search",
+      "version": 2,
+      "state": "ACTIVE",
+      "reasonCode": null,
+      "lostSemantics": null,
+      "activeVersion": 2
+     },
+     "hasOutput": false
+    },
+    {
+     "t": 1000,
+     "kind": "request",
+     "ref": "r4",
+     "organizationId": "org.alpha",
+     "route": "invoke",
+     "target": "capability.search",
+     "key": "key-0000000000000004",
+     "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f",
+     "bodyDigest": "sha256:34040fd56e495d91017a4a086f06fd3affb6044134c5bc5f3bf6ab41e9fa9272",
+     "body": {
+      "invocationId": "call.0001",
+      "manifestDigest": "sha256:a5be3bd3dfd76aeacbb7e9b77b2cbf83ea00fed758ead4fbee7f741ace1905fd",
+      "deadline": 30000
+     }
+    },
+    {
+     "t": 1010,
+     "kind": "policy",
+     "ref": "r4",
+     "result": "ALLOW"
+    },
+    {
+     "t": 1015,
+     "kind": "limits",
+     "ref": "r4",
+     "limits": {
+      "autonomyLevel": "recommend",
+      "delegationDepth": 0
+     }
+    },
+    {
+     "t": 1020,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "ACCEPTED",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1030,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "NEGOTIATING",
+      "reasonCode": null,
+      "attempts": 0,
+      "remoteExecution": "NOT_SENT",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": null
+    },
+    {
+     "t": 1040,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "RUNNING",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "POSSIBLE",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": null,
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "b02537ce-fc9c-4cd9-ab38-36527d49ef95",
+      "type": "protocol.invocation.started.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 1,
+      "from": "NEGOTIATING",
+      "to": "RUNNING",
+      "reasonCode": "SENDING",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1050,
+     "kind": "sent",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "what": "CALL",
+     "attempt": 1
+    },
+    {
+     "t": 1400,
+     "kind": "far",
+     "organizationId": "org.alpha",
+     "invocationId": "call.0001",
+     "attempt": 1,
+     "what": "RESULT",
+     "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+     "outputBytes": 512,
+     "unknownPart": false
+    },
+    {
+     "t": 1410,
+     "kind": "stored",
+     "organizationId": "org.alpha",
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "event": {
+      "id": "41ee87e6-54db-4a7d-acc5-28490253a5d7",
+      "type": "protocol.invocation.completed.v1",
+      "organizationId": "org.alpha",
+      "partitionKey": "org.alpha",
+      "subject": "call.0001",
+      "sequence": 2,
+      "from": "RUNNING",
+      "to": "SUCCEEDED",
+      "reasonCode": "RESULT_RECEIVED",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     }
+    },
+    {
+     "t": 1420,
+     "kind": "answer",
+     "ref": "r4",
+     "status": 200,
+     "code": null,
+     "invocation": {
+      "invocationId": "call.0001",
+      "state": "SUCCEEDED",
+      "reasonCode": null,
+      "attempts": 1,
+      "remoteExecution": "ANSWERED",
+      "remoteCancel": "NOT_REQUESTED",
+      "outputDigest": "sha256:777886c7a314a8c482171cb419c00c4fd583c13a93635cf7b0823c92c5ebd5dc",
+      "correlationId": "e05608e1-3c09-482c-a9d7-6eb6b598e24f"
+     },
+     "endpoint": null,
+     "hasOutput": true
+    }
+   ]
+  }
+ ]
+}
