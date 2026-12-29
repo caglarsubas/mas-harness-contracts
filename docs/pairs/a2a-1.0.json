@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "harness.planeon.ai/protocol-pair/v1alpha1",
+  "protocol": "a2a",
+  "revision": "1.0",
+  "transport": {
+    "binding": "JSONRPC",
+    "headers": [
+      "Authorization",
+      "Content-Type",
+      "A2A-Version"
+    ],
+    "handshake": false,
+    "session": false,
+    "resume": false,
+    "rules": [
+      "W02",
+      "W03",
+      "W32"
+    ]
+  },
+  "messages": [
+    {
+      "name": "HTTP GET of /.well-known/agent-card.json",
+      "direction": "OUT",
+      "kind": "HTTP",
+      "use": "VALIDATION",
+      "rule": "W33",
+      "note": "without the credential, with A2A-Version: 1.0"
+    },
+    {
+      "name": "SendMessage",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "CALL",
+      "rule": "W32",
+      "note": "one for each attempt; returnImmediately true"
+    },
+    {
+      "name": "GetTask",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "ASK",
+      "rule": "W32",
+      "note": "within the attempt; also once at a validation, with a random id"
+    },
+    {
+      "name": "CancelTask",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "CANCEL",
+      "rule": "W39",
+      "note": "at most one for a call (P40)"
+    }
+  ],
+  "refused": [
+    {
+      "name": "SendStreamingMessage",
+      "direction": "OUT",
+      "why": "optional for an agent; GetTask serves every one",
+      "ifItComes": null
+    },
+    {
+      "name": "SubscribeToTask",
+      "direction": "OUT",
+      "why": "same",
+      "ifItComes": null
+    },
+    {
+      "name": "ListTasks",
+      "direction": "OUT",
+      "why": "would show tasks of other calls",
+      "ifItComes": null
+    },
+    {
+      "name": "CreateTaskPushNotificationConfig",
+      "direction": "OUT",
+      "why": "the far side would call us",
+      "ifItComes": null
+    },
+    {
+      "name": "GetTaskPushNotificationConfig",
+      "direction": "OUT",
+      "why": "same",
+      "ifItComes": null
+    },
+    {
+      "name": "ListTaskPushNotificationConfigs",
+      "direction": "OUT",
+      "why": "same",
+      "ifItComes": null
+    },
+    {
+      "name": "DeleteTaskPushNotificationConfig",
+      "direction": "OUT",
+      "why": "same",
+      "ifItComes": null
+    },
+    {
+      "name": "GetExtendedAgentCard",
+      "direction": "OUT",
+      "why": "can differ by credential; the manifest is of record",
+      "ifItComes": null
+    },
+    {
+      "name": "extensions, header A2A-Extensions",
+      "direction": "OUT",
+      "why": "none is declared",
+      "ifItComes": "LOSSY_TRANSLATION, loss ERROR, if the card requires one"
+    },
+    {
+      "name": "the bindings GRPC, HTTP+JSON and any custom one",
+      "direction": "BOTH",
+      "why": "one binding is enough",
+      "ifItComes": "REVISION_REFUSED if the card has no JSONRPC"
+    },
+    {
+      "name": "tenant of an interface",
+      "direction": "BOTH",
+      "why": "a registration has no place for it",
+      "ifItComes": "ADDRESS_REFUSED"
+    },
+    {
+      "name": "a message to a task that rests",
+      "direction": "OUT",
+      "why": "version 1 sends no input (P35)",
+      "ifItComes": null
+    }
+  ],
+  "states": [
+    {
+      "state": "TASK_STATE_SUBMITTED",
+      "class": "ACTIVE",
+      "means": "PROGRESS",
+      "ends": null
+    },
+    {
+      "state": "TASK_STATE_WORKING",
+      "class": "ACTIVE",
+      "means": "PROGRESS",
+      "ends": null
+    },
+    {
+      "state": "TASK_STATE_INPUT_REQUIRED",
+      "class": "INTERRUPTED",
+      "means": "INPUT_REQUEST",
+      "ends": "rest INPUT_REQUIRED"
+    },
+    {
+      "state": "TASK_STATE_AUTH_REQUIRED",
+      "class": "INTERRUPTED",
+      "means": "AUTH_REQUEST",
+      "ends": "rest AUTH_REQUIRED"
+    },
+    {
+      "state": "TASK_STATE_COMPLETED",
+      "class": "TERMINAL",
+      "means": "RESULT",
+      "ends": "SUCCEEDED"
+    },
+    {
+      "state": "TASK_STATE_FAILED",
+      "class": "TERMINAL",
+      "means": "ERROR",
+      "ends": "FAILED, REMOTE_ERROR"
+    },
+    {
+      "state": "TASK_STATE_REJECTED",
+      "class": "TERMINAL",
+      "means": "ERROR",
+      "ends": "FAILED, REMOTE_ERROR"
+    },
+    {
+      "state": "TASK_STATE_CANCELED",
+      "class": "TERMINAL",
+      "means": "CANCEL_CONFIRMED",
+      "ends": "CANCELLED if a cancel is stored, else FAILED, REMOTE_CANCELLED"
+    },
+    {
+      "state": "TASK_STATE_UNSPECIFIED",
+      "class": "NONE",
+      "means": "PROTOCOL_ERROR",
+      "ends": "FAILED, REMOTE_PROTOCOL_ERROR"
+    },
+    {
+      "state": "any other name",
+      "class": "NONE",
+      "means": "PROTOCOL_ERROR",
+      "ends": "FAILED, REMOTE_PROTOCOL_ERROR"
+    }
+  ],
+  "answers": [
+    {
+      "when": "HTTP 401, or 403 whose challenge names insufficient_scope",
+      "means": "AUTH_REQUEST",
+      "rule": "W08",
+      "note": "a proxy's 401, 403 or 407 cannot be told from the far side's"
+    },
+    {
+      "when": "SendMessage: a result with both or neither of task and message; GetTask: a task with another id than SendMessage gave",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W09",
+      "note": null
+    },
+    {
+      "when": "SendMessage or GetTask: a task of the text's form",
+      "means": "by states",
+      "rule": "W36",
+      "note": null
+    },
+    {
+      "when": "SendMessage: a message and no task",
+      "means": "RESULT with a part that cannot be translated",
+      "rule": "W38",
+      "note": "ends LOSSY_TRANSLATION (P50)"
+    },
+    {
+      "when": "GetTask: error -32001 TaskNotFoundError",
+      "means": "NOTHING",
+      "rule": "W41",
+      "note": "no further GetTask"
+    },
+    {
+      "when": "error, any other code, but for -32603 to GetTask",
+      "means": "ERROR",
+      "rule": "W07",
+      "note": "also one without an id, only if the status is none of 408, 429, 5xx (W07)"
+    },
+    {
+      "when": "GetTask: error -32603, or HTTP 408, 429 or 5xx without a JSON-RPC response, or a stream that came with 2xx ends without an answer, or the connection breaks, does not stand, or meets an address that is not allowed or a certificate that does not fit",
+      "means": "NOTHING",
+      "rule": "W37",
+      "note": "asked again at W32's pace until the deadline, not before a Retry-After"
+    },
+    {
+      "when": "HTTP 408, 429 or 5xx without a JSON-RPC response of the call",
+      "means": "LOST",
+      "rule": "W08",
+      "note": "it can come from something in between; a further attempt not before its Retry-After"
+    },
+    {
+      "when": "another HTTP 4xx without one, its body whole; a stream that ended in good order is one",
+      "means": "ERROR",
+      "rule": "W08",
+      "note": "cut off it is LOST"
+    },
+    {
+      "when": "HTTP 3xx with its whole body, a stream that ended in good order too; or 2xx whose whole body, no stream, holds none",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W08",
+      "note": null
+    },
+    {
+      "when": "with 2xx a whole body, or an event with data, that is not strict JSON; with any status an answer to our request that is not of the text's form",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W09",
+      "note": "an unknown kind of content is not meant (W20); what a broken connection cut off is not judged"
+    },
+    {
+      "when": "SendMessage: the connection breaks, or a stream that came with 2xx ends, without an answer",
+      "means": "LOST",
+      "rule": "W37",
+      "note": null
+    }
+  ],
+  "cancelAnswers": [
+    {
+      "when": "the task of this call, in TASK_STATE_CANCELED",
+      "means": "CANCEL_CONFIRMED",
+      "remoteCancel": "ACKNOWLEDGED",
+      "rule": "W40",
+      "note": null
+    },
+    {
+      "when": "the task of this call, in SUBMITTED, WORKING, INPUT_REQUIRED or AUTH_REQUIRED",
+      "means": "CANCEL_RECEIVED",
+      "remoteCancel": "REQUESTED",
+      "rule": "W40",
+      "note": "GetTask is asked again; only its answer counts for the call"
+    },
+    {
+      "when": "the task of this call, in COMPLETED, FAILED or REJECTED",
+      "means": "NOTHING",
+      "remoteCancel": "REQUESTED",
+      "rule": "W40",
+      "note": "GetTask is asked again; only its answer counts for the call"
+    },
+    {
+      "when": "with a status other than 401 and 403: error -32004 UnsupportedOperationError or -32601",
+      "means": "CANCEL_NOT_SUPPORTED",
+      "remoteCancel": "NOT_SUPPORTED",
+      "rule": "W40",
+      "note": null
+    },
+    {
+      "when": "with a status other than 401 and 403: error -32002 TaskNotCancelableError, -32001 TaskNotFoundError, or any other code",
+      "means": "CANCEL_REFUSED",
+      "remoteCancel": "REFUSED",
+      "rule": "W40",
+      "note": null
+    },
+    {
+      "when": "HTTP 408, 429, 5xx or 3xx without a JSON-RPC response, or no answer, also because the connection does not stand, or meets an address that is not allowed or a certificate that does not fit",
+      "means": "NOTHING",
+      "remoteCancel": "REQUESTED",
+      "rule": "W40",
+      "note": "if nothing went out, CancelTask itself is asked again at W32's pace (W37), otherwise not"
+    },
+    {
+      "when": "another HTTP 4xx without one, its body whole",
+      "means": "CANCEL_REFUSED",
+      "remoteCancel": "REFUSED",
+      "rule": "W40",
+      "note": "401 and 403 from the header lines (W08); a proxy's 401, 403 or 407 cannot be told from the agent's"
+    },
+    {
+      "when": "anything else",
+      "means": "NOTHING",
+      "remoteCancel": "REQUESTED",
+      "rule": "W40",
+      "note": "GetTask is asked again, if W41 has not ended that"
+    }
+  ],
+  "validation": [
+    {
+      "when": "in each step first: the address or a redirect, no connection or LOST by any rule, the certificate; 401 or 403 to all but the card",
+      "means": "ADDRESS_REFUSED, ENDPOINT_UNREACHABLE, IDENTITY_MISMATCH",
+      "rule": "W14",
+      "note": "each by its line in W14"
+    },
+    {
+      "when": "1. the card is read; a form that is not the text's",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W33",
+      "note": null
+    },
+    {
+      "when": "2. supportedInterfaces: no JSONRPC with 1.0",
+      "means": "REVISION_REFUSED",
+      "rule": "W33",
+      "note": null
+    },
+    {
+      "when": "3. the first such entry has another address than the registered one, or a tenant",
+      "means": "ADDRESS_REFUSED",
+      "rule": "W33",
+      "note": null
+    },
+    {
+      "when": "4. an extension with required true",
+      "means": "LOSSY_TRANSLATION, loss ERROR",
+      "rule": "W33",
+      "note": "step 5 is made all the same, and each loss is named (W13)"
+    },
+    {
+      "when": "5. a Bearer token alone meets none of the card's requirements, or none of those of the skill of W34, where there are any",
+      "means": "LOSSY_TRANSLATION, loss AUTH",
+      "rule": "W03",
+      "note": null
+    },
+    {
+      "when": "6. a schema of the manifest that W17 refuses",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W17",
+      "note": "no list shows it in a2a; it goes before the next row (W14)"
+    },
+    {
+      "when": "6. not exactly one capability, no skill with its id, or no application/json as input",
+      "means": "MANIFEST_MISMATCH",
+      "rule": "W34",
+      "note": null
+    },
+    {
+      "when": "7. GetTask with a random id: error -32009",
+      "means": "REVISION_REFUSED",
+      "rule": "W33",
+      "note": null
+    },
+    {
+      "when": "7. GetTask with a random id: any other answer than TaskNotFoundError or error -32602",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W33",
+      "note": null
+    },
+    {
+      "when": "in each step last: an error that no row and no rule names, another HTTP 4xx, or an answer not of the text's form",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W14",
+      "note": null
+    }
+  ],
+  "output": {
+    "object": [
+      "artifacts",
+      "message"
+    ],
+    "parts": [
+      "text",
+      "raw",
+      "url",
+      "data"
+    ],
+    "anotherPart": "LOSSY_TRANSLATION",
+    "dropped": [
+      "metadata",
+      "extensions",
+      "history",
+      "id",
+      "contextId",
+      "artifactId",
+      "messageId",
+      "taskId",
+      "referenceTaskIds"
+    ],
+    "rule": "W20"
+  }
+}

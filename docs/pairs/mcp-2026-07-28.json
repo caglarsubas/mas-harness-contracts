@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "harness.planeon.ai/protocol-pair/v1alpha1",
+  "protocol": "mcp",
+  "revision": "2026-07-28",
+  "transport": {
+    "binding": "Streamable HTTP",
+    "headers": [
+      "Authorization",
+      "Accept",
+      "Content-Type",
+      "MCP-Protocol-Version",
+      "Mcp-Method",
+      "Mcp-Name"
+    ],
+    "handshake": false,
+    "session": false,
+    "resume": false,
+    "rules": [
+      "W02",
+      "W03",
+      "W22"
+    ]
+  },
+  "messages": [
+    {
+      "name": "server/discover",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "VALIDATION",
+      "rule": "W13",
+      "note": null
+    },
+    {
+      "name": "tools/list",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "VALIDATION",
+      "rule": "W15",
+      "note": null
+    },
+    {
+      "name": "tools/call",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "CALL",
+      "rule": "W22",
+      "note": "one for each attempt, with a new id"
+    },
+    {
+      "name": "closing of the response stream",
+      "direction": "OUT",
+      "kind": "CLOSE",
+      "use": "CANCEL",
+      "rule": "W23",
+      "note": null
+    },
+    {
+      "name": "notifications/progress",
+      "direction": "IN",
+      "kind": "NOTIFICATION",
+      "use": "PROGRESS",
+      "rule": "W10",
+      "note": "not asked for"
+    },
+    {
+      "name": "notifications/message",
+      "direction": "IN",
+      "kind": "NOTIFICATION",
+      "use": "PROGRESS",
+      "rule": "W10",
+      "note": "not asked for"
+    }
+  ],
+  "refused": [
+    {
+      "name": "initialize",
+      "direction": "OUT",
+      "why": "belongs to older revisions",
+      "ifItComes": null
+    },
+    {
+      "name": "notifications/cancelled",
+      "direction": "OUT",
+      "why": "only for the child-process transport",
+      "ifItComes": null
+    },
+    {
+      "name": "subscriptions/listen",
+      "direction": "OUT",
+      "why": "not needed; the list is read anew",
+      "ifItComes": null
+    },
+    {
+      "name": "prompts/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "prompts/get",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/templates/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/read",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "completion/complete",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "roots/list",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "see input_required"
+    },
+    {
+      "name": "sampling/createMessage",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "see input_required"
+    },
+    {
+      "name": "elicitation/create",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "see input_required"
+    },
+    {
+      "name": "any request on the stream",
+      "direction": "IN",
+      "why": "the text forbids it",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/tools/list_changed",
+      "direction": "IN",
+      "why": "never subscribed to",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/prompts/list_changed",
+      "direction": "IN",
+      "why": "never subscribed to",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/resources/list_changed",
+      "direction": "IN",
+      "why": "never subscribed to",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/resources/updated",
+      "direction": "IN",
+      "why": "never subscribed to",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/subscriptions/acknowledged",
+      "direction": "IN",
+      "why": "never subscribed to",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "extensions, io.modelcontextprotocol/tasks included",
+      "direction": "BOTH",
+      "why": "not declared; its text is not read",
+      "ifItComes": "PROTOCOL_ERROR if it is a resultType"
+    },
+    {
+      "name": "tools with x-mcp-header",
+      "direction": "BOTH",
+      "why": "an argument would stand in a header",
+      "ifItComes": "MANIFEST_MISMATCH"
+    }
+  ],
+  "answers": [
+    {
+      "when": "HTTP 401, or 403 whose challenge names insufficient_scope",
+      "means": "AUTH_REQUEST",
+      "rule": "W08",
+      "note": "a proxy's 401, 403 or 407 cannot be told from the far side's"
+    },
+    {
+      "when": "result of the text's form, resultType complete or missing, isError missing or false",
+      "means": "RESULT",
+      "rule": "W25",
+      "note": null
+    },
+    {
+      "when": "result of the text's form, resultType complete or missing, isError true",
+      "means": "ERROR",
+      "rule": "W25",
+      "note": "its text is not passed on (P45)"
+    },
+    {
+      "when": "result, resultType input_required, with inputRequests",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W25",
+      "note": "it asks for what we did not declare"
+    },
+    {
+      "when": "result, resultType input_required, with requestState only",
+      "means": "RESULT with a part that cannot be translated",
+      "rule": "W25",
+      "note": "ends LOSSY_TRANSLATION (P50); a new call would be needed"
+    },
+    {
+      "when": "result, another resultType",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W25",
+      "note": null
+    },
+    {
+      "when": "error -32042",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W09",
+      "note": "the text forbids this code in this revision"
+    },
+    {
+      "when": "error, any other code",
+      "means": "ERROR",
+      "rule": "W07",
+      "note": "also one without an id, only if the status is none of 408, 429, 5xx (W07)"
+    },
+    {
+      "when": "an event of a stream with empty data or none",
+      "means": "NOTHING",
+      "rule": "W09",
+      "note": null
+    },
+    {
+      "when": "HTTP 408, 429 or 5xx without a JSON-RPC response of the call",
+      "means": "LOST",
+      "rule": "W08",
+      "note": "it can come from something in between; a further attempt not before its Retry-After"
+    },
+    {
+      "when": "another HTTP 4xx without one, its body whole; a stream that ended in good order is one",
+      "means": "ERROR",
+      "rule": "W08",
+      "note": "cut off it is LOST"
+    },
+    {
+      "when": "HTTP 3xx with its whole body, a stream that ended in good order too; or 2xx whose whole body, no stream, holds none",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W08",
+      "note": null
+    },
+    {
+      "when": "with 2xx a whole body, or an event with data, that is not strict JSON; with any status an answer to our request that is not of the text's form",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W09",
+      "note": "an unknown kind of content is not meant (W20); what a broken connection cut off is not judged"
+    },
+    {
+      "when": "the connection breaks, or a stream that came with 2xx ends, without an answer",
+      "means": "LOST",
+      "rule": "W24",
+      "note": null
+    }
+  ],
+  "cancelAnswers": [
+    {
+      "when": "anything",
+      "means": "NOTHING",
+      "remoteCancel": "NO_ANSWER at the end",
+      "rule": "W23",
+      "note": "no message can answer the closing"
+    }
+  ],
+  "validation": [
+    {
+      "when": "in each step first: the address or a redirect, no connection or LOST by any rule, the certificate, 401 or 403",
+      "means": "ADDRESS_REFUSED, ENDPOINT_UNREACHABLE, IDENTITY_MISMATCH",
+      "rule": "W14",
+      "note": "each by its line in W14"
+    },
+    {
+      "when": "1. server/discover: supportedVersions lacks 2026-07-28, or error -32022 or -32601",
+      "means": "REVISION_REFUSED",
+      "rule": "W14",
+      "note": null
+    },
+    {
+      "when": "2. capabilities lacks tools",
+      "means": "MANIFEST_MISMATCH",
+      "rule": "W14",
+      "note": null
+    },
+    {
+      "when": "3. tools/list to its last page; a form that is not the text's",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W15",
+      "note": null
+    },
+    {
+      "when": "4. each capability of the manifest against the list",
+      "means": "MANIFEST_MISMATCH, SCHEMA_MISMATCH",
+      "rule": "W16 to W19",
+      "note": null
+    },
+    {
+      "when": "in each step last: an error that no row and no rule names, another HTTP 4xx, or an answer not of the text's form",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W14",
+      "note": null
+    }
+  ],
+  "output": {
+    "object": [
+      "content",
+      "structuredContent"
+    ],
+    "parts": [
+      "text",
+      "image",
+      "audio",
+      "resource_link",
+      "resource"
+    ],
+    "anotherPart": "LOSSY_TRANSLATION",
+    "dropped": [
+      "_meta"
+    ],
+    "rule": "W20"
+  }
+}
