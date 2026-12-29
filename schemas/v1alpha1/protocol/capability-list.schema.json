@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/capability-list.schema.json",
+  "title": "ProtocolCapabilityList",
+  "type": "object",
+  "$comment": "P18",
+  "additionalProperties": false,
+  "required": [
+    "endpointId",
+    "endpointVersion",
+    "capabilityManifestDigest",
+    "manifest"
+  ],
+  "properties": {
+    "endpointId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "endpointVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "capabilityManifestDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "manifest": {
+      "$ref": "capability-manifest.schema.json"
+    }
+  }
+}

@@ -17,7 +17,7 @@ def test_all_con005_schemas_are_valid_draft_2020_12() -> None:
         for root in roots
         for path in sorted((ROOT / "schemas" / "v1alpha1" / root).glob("*.json"))
     ]
-    assert len(paths) == 16
+    assert len(paths) == 17
     for path in paths:
         Draft202012Validator.check_schema(load_json(path))
 

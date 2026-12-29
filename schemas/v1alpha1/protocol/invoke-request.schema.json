@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/invoke-request.schema.json",
+  "title": "ProtocolInvokeRequest",
+  "type": "object",
+  "$comment": "P01 P18",
+  "additionalProperties": false,
+  "required": [
+    "invocationId",
+    "capabilityManifestDigest",
+    "deadlineUnixMs",
+    "argumentsJson"
+  ],
+  "properties": {
+    "invocationId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "capabilityManifestDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "deadlineUnixMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 253402300799000
+    },
+    "argumentsJson": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 1048576
+    }
+  }
+}

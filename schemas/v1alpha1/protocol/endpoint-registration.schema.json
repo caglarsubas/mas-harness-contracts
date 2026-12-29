@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/endpoint-registration.schema.json",
+  "title": "ProtocolEndpointRegistration",
+  "type": "object",
+  "$comment": "P01 P18 P52",
+  "additionalProperties": false,
+  "required": [
+    "endpointId",
+    "protocol",
+    "revision",
+    "endpoint",
+    "serverIdentity",
+    "capabilityManifestDigest",
+    "allowedCapabilities",
+    "timeoutSeconds",
+    "maxConcurrency",
+    "networkIntentId",
+    "dataClassifications",
+    "credentialSecretRef"
+  ],
+  "properties": {
+    "endpointId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/protocol"
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "endpoint": {
+      "$ref": "common.schema.json#/$defs/address"
+    },
+    "serverIdentity": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.:/_-]{0,252}(?![\\s\\S])"
+    },
+    "capabilityManifestDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "allowedCapabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/stableId"
+      }
+    },
+    "timeoutSeconds": {
+      "$ref": "common.schema.json#/$defs/timeoutSeconds"
+    },
+    "maxConcurrency": {
+      "$ref": "common.schema.json#/$defs/maxConcurrency"
+    },
+    "networkIntentId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "dataClassifications": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/token"
+      }
+    },
+    "credentialSecretRef": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "$comment": "P16",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "keyMapping"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?![\\s\\S])"
+            },
+            "keyMapping": {
+              "type": "array",
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "as"
+                ],
+                "properties": {
+                  "key": {
+                    "$ref": "common.schema.json#/$defs/token"
+                  },
+                  "as": {
+                    "$ref": "common.schema.json#/$defs/token"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/protocolPair"
+    }
+  ]
+}

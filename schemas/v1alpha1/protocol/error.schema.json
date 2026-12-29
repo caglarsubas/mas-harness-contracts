@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/error.schema.json",
+  "title": "ProtocolError",
+  "type": "object",
+  "$comment": "P45",
+  "additionalProperties": false,
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "object",
+      "$comment": "P45",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "type",
+        "message",
+        "param",
+        "lostSemantics"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "MALFORMED_JSON",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "POLICY_DENIED",
+            "NOT_FOUND",
+            "IDEMPOTENCY_CONFLICT",
+            "CAPABILITY_CHANGED",
+            "ENDPOINT_NOT_ACTIVE",
+            "STATE_CONFLICT",
+            "INVALID_REQUEST",
+            "UNSUPPORTED_PROTOCOL",
+            "LOSSY_TRANSLATION",
+            "SIDE_EFFECT_NOT_ADMITTED",
+            "CAPACITY_EXCEEDED",
+            "INTERNAL_ERROR",
+            "DEPENDENCY_UNAVAILABLE",
+            "DEADLINE_EXCEEDED"
+          ]
+        },
+        "type": {
+          "enum": [
+            "authentication_error",
+            "invalid_request_error",
+            "not_found_error",
+            "permission_error",
+            "rate_limit_error",
+            "server_error"
+          ]
+        },
+        "message": {
+          "const": "The request could not be completed."
+        },
+        "param": {
+          "type": "null"
+        },
+        "lostSemantics": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/lostSemantics"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "P45",
+          "if": {
+            "properties": {
+              "code": {
+                "const": "LOSSY_TRANSLATION"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "lostSemantics": {
+                "type": "array"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "lostSemantics": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "http400": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "MALFORMED_JSON"
+              ]
+            },
+            "type": {
+              "const": "invalid_request_error"
+            }
+          }
+        }
+      }
+    },
+    "http401": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "UNAUTHENTICATED"
+              ]
+            },
+            "type": {
+              "const": "authentication_error"
+            }
+          }
+        }
+      }
+    },
+    "http403": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "FORBIDDEN",
+                "POLICY_DENIED"
+              ]
+            },
+            "type": {
+              "const": "permission_error"
+            }
+          }
+        }
+      }
+    },
+    "http404": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "NOT_FOUND"
+              ]
+            },
+            "type": {
+              "const": "not_found_error"
+            }
+          }
+        }
+      }
+    },
+    "http409": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "IDEMPOTENCY_CONFLICT",
+                "CAPABILITY_CHANGED",
+                "ENDPOINT_NOT_ACTIVE",
+                "STATE_CONFLICT"
+              ]
+            },
+            "type": {
+              "const": "invalid_request_error"
+            }
+          }
+        }
+      }
+    },
+    "http422": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "UNSUPPORTED_PROTOCOL",
+                "LOSSY_TRANSLATION",
+                "SIDE_EFFECT_NOT_ADMITTED"
+              ]
+            },
+            "type": {
+              "const": "invalid_request_error"
+            }
+          }
+        }
+      }
+    },
+    "http429": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "CAPACITY_EXCEEDED"
+              ]
+            },
+            "type": {
+              "const": "rate_limit_error"
+            }
+          }
+        }
+      }
+    },
+    "http500": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "INTERNAL_ERROR"
+              ]
+            },
+            "type": {
+              "const": "server_error"
+            }
+          }
+        }
+      }
+    },
+    "http503": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "DEPENDENCY_UNAVAILABLE"
+              ]
+            },
+            "type": {
+              "const": "server_error"
+            }
+          }
+        }
+      }
+    },
+    "http504": {
+      "$comment": "P46",
+      "$ref": "error.schema.json",
+      "properties": {
+        "error": {
+          "properties": {
+            "code": {
+              "enum": [
+                "DEADLINE_EXCEEDED"
+              ]
+            },
+            "type": {
+              "const": "server_error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

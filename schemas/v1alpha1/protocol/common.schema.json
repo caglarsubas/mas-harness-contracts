@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/common.schema.json",
+  "$defs": {
+    "stableId": {
+      "$ref": "../lifecycle/common.schema.json#/$defs/stableId",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9.-]+(?![\\s\\S])"
+    },
+    "sha256": {
+      "$ref": "../lifecycle/common.schema.json#/$defs/sha256",
+      "maxLength": 71
+    },
+    "timestamp": {
+      "$ref": "../lifecycle/common.schema.json#/$defs/timestamp",
+      "maxLength": 20
+    },
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "token": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+    },
+    "protocolPair": {
+      "$comment": "P15",
+      "oneOf": [
+        {
+          "properties": {
+            "protocol": {
+              "const": "mcp"
+            },
+            "revision": {
+              "enum": [
+                "2026-07-28",
+                "2025-11-25"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "protocol": {
+              "const": "a2a"
+            },
+            "revision": {
+              "const": "1.0"
+            }
+          }
+        }
+      ]
+    },
+    "protocol": {
+      "$comment": "P15",
+      "enum": [
+        "mcp",
+        "a2a"
+      ]
+    },
+    "revision": {
+      "$comment": "P15",
+      "enum": [
+        "2026-07-28",
+        "2025-11-25",
+        "1.0"
+      ]
+    },
+    "address": {
+      "$comment": "P17",
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/-]*)?(?![\\s\\S])"
+    },
+    "timeoutSeconds": {
+      "$comment": "P56",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "maxConcurrency": {
+      "$comment": "P56",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024
+    },
+    "endpointState": {
+      "enum": [
+        "DECLARED",
+        "VALIDATING",
+        "VERIFIED",
+        "ACTIVE",
+        "INCOMPATIBLE",
+        "DEGRADED",
+        "DISABLED",
+        "REVOKED"
+      ]
+    },
+    "endpointReason": {
+      "enum": [
+        "SCHEMA_MISMATCH",
+        "IDENTITY_MISMATCH",
+        "ADDRESS_REFUSED",
+        "REVISION_REFUSED",
+        "MANIFEST_MISMATCH",
+        "ENDPOINT_UNREACHABLE",
+        "GATEWAY_RESTARTED",
+        "LOSSY_TRANSLATION",
+        "HEALTH_LOST",
+        "DISABLED_BY_REGISTRY",
+        "REVOKED_BY_REGISTRY"
+      ]
+    },
+    "invocationState": {
+      "enum": [
+        "ACCEPTED",
+        "NEGOTIATING",
+        "RUNNING",
+        "SUCCEEDED",
+        "INPUT_REQUIRED",
+        "AUTH_REQUIRED",
+        "CANCELLED",
+        "TIMED_OUT",
+        "FAILED",
+        "OUTCOME_UNKNOWN"
+      ]
+    },
+    "invocationReason": {
+      "enum": [
+        "ADDRESS_REFUSED",
+        "CANCELLED_BY_CALLER",
+        "CANCEL_NOT_CONFIRMED",
+        "CONNECTION_LOST",
+        "DEADLINE_EXCEEDED",
+        "ENDPOINT_UNREACHABLE",
+        "ENDPOINT_WITHDRAWN",
+        "GATEWAY_RESTARTED",
+        "IDENTITY_MISMATCH",
+        "LOSSY_TRANSLATION",
+        "OUTPUT_INVALID",
+        "OUTPUT_TOO_LARGE",
+        "REMOTE_CANCELLED",
+        "REMOTE_ERROR",
+        "REMOTE_PROTOCOL_ERROR",
+        "REVISION_REFUSED"
+      ]
+    },
+    "remoteExecution": {
+      "enum": [
+        "NOT_SENT",
+        "POSSIBLE",
+        "ANSWERED"
+      ]
+    },
+    "remoteCancel": {
+      "enum": [
+        "NOT_REQUESTED",
+        "REQUESTED",
+        "ACKNOWLEDGED",
+        "REFUSED",
+        "NOT_SUPPORTED",
+        "NO_ANSWER"
+      ]
+    },
+    "attempts": {
+      "$comment": "P33",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "sideEffect": {
+      "enum": [
+        "NONE",
+        "REVERSIBLE",
+        "COMPENSATABLE",
+        "IRREVERSIBLE"
+      ]
+    },
+    "idempotency": {
+      "enum": [
+        "NATIVE",
+        "RECEIPT_KEY",
+        "NONE"
+      ]
+    },
+    "lostSemantics": {
+      "$comment": "P45",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CANCELLATION",
+          "AUTH",
+          "TASK",
+          "ERROR"
+        ]
+      }
+    }
+  }
+}

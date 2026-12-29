@@ -1,0 +1,658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/protocol/invocation.schema.json",
+  "title": "ProtocolInvocation",
+  "type": "object",
+  "$comment": "P18 P68",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "organizationId",
+    "invocationId",
+    "capabilityId",
+    "endpointId",
+    "endpointVersion",
+    "capabilityManifestDigest",
+    "state",
+    "reasonCode",
+    "attempts",
+    "remoteExecution",
+    "remoteCancel",
+    "inputDigest",
+    "outputDigest",
+    "policyDecisionDigest",
+    "correlationId",
+    "deadlineUnixMs",
+    "createdAt",
+    "updatedAt",
+    "endedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "harness.planeon.ai/protocol-invocation/v1alpha1"
+    },
+    "organizationId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "invocationId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "capabilityId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "endpointId": {
+      "$ref": "common.schema.json#/$defs/stableId"
+    },
+    "endpointVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "capabilityManifestDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "state": {
+      "$ref": "common.schema.json#/$defs/invocationState"
+    },
+    "reasonCode": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/invocationReason"
+        }
+      ]
+    },
+    "attempts": {
+      "$ref": "common.schema.json#/$defs/attempts"
+    },
+    "remoteExecution": {
+      "$ref": "common.schema.json#/$defs/remoteExecution"
+    },
+    "remoteCancel": {
+      "$ref": "common.schema.json#/$defs/remoteCancel"
+    },
+    "inputDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "outputDigest": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      ]
+    },
+    "policyDecisionDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "correlationId": {
+      "$ref": "common.schema.json#/$defs/uuid4"
+    },
+    "deadlineUnixMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 253402300799000
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "endedAt": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "P28",
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "NEGOTIATING"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "const": "NOT_SENT"
+          },
+          "attempts": {
+            "const": 0
+          },
+          "reasonCode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P28",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "RUNNING"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "const": "POSSIBLE"
+          },
+          "attempts": {
+            "minimum": 1
+          },
+          "reasonCode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P28",
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "INPUT_REQUIRED",
+              "AUTH_REQUIRED"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "const": "ANSWERED"
+          },
+          "attempts": {
+            "minimum": 1
+          },
+          "reasonCode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P27",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "SUCCEEDED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "const": "ANSWERED"
+          },
+          "attempts": {
+            "minimum": 1
+          },
+          "reasonCode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P23",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "FAILED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "enum": [
+              "NOT_SENT",
+              "ANSWERED"
+            ]
+          },
+          "reasonCode": {
+            "enum": [
+              "ADDRESS_REFUSED",
+              "IDENTITY_MISMATCH",
+              "REVISION_REFUSED",
+              "ENDPOINT_UNREACHABLE",
+              "GATEWAY_RESTARTED",
+              "ENDPOINT_WITHDRAWN",
+              "REMOTE_ERROR",
+              "REMOTE_PROTOCOL_ERROR",
+              "REMOTE_CANCELLED",
+              "OUTPUT_INVALID",
+              "OUTPUT_TOO_LARGE",
+              "LOSSY_TRANSLATION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P24",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "TIMED_OUT"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "enum": [
+              "NOT_SENT",
+              "ANSWERED"
+            ]
+          },
+          "reasonCode": {
+            "const": "DEADLINE_EXCEEDED"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P25",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "CANCELLED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "enum": [
+              "NOT_SENT",
+              "ANSWERED"
+            ]
+          },
+          "reasonCode": {
+            "const": "CANCELLED_BY_CALLER"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P26",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "OUTCOME_UNKNOWN"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteExecution": {
+            "const": "POSSIBLE"
+          },
+          "attempts": {
+            "minimum": 1
+          },
+          "reasonCode": {
+            "enum": [
+              "CONNECTION_LOST",
+              "DEADLINE_EXCEEDED",
+              "CANCEL_NOT_CONFIRMED",
+              "GATEWAY_RESTARTED",
+              "ENDPOINT_WITHDRAWN"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P23",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "FAILED"
+          },
+          "remoteExecution": {
+            "const": "NOT_SENT"
+          }
+        },
+        "required": [
+          "state",
+          "remoteExecution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reasonCode": {
+            "enum": [
+              "ADDRESS_REFUSED",
+              "IDENTITY_MISMATCH",
+              "REVISION_REFUSED",
+              "ENDPOINT_UNREACHABLE",
+              "GATEWAY_RESTARTED",
+              "ENDPOINT_WITHDRAWN"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P23",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "FAILED"
+          },
+          "remoteExecution": {
+            "const": "ANSWERED"
+          }
+        },
+        "required": [
+          "state",
+          "remoteExecution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reasonCode": {
+            "enum": [
+              "REMOTE_ERROR",
+              "REMOTE_PROTOCOL_ERROR",
+              "REMOTE_CANCELLED",
+              "OUTPUT_INVALID",
+              "OUTPUT_TOO_LARGE",
+              "LOSSY_TRANSLATION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P41",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "CANCELLED"
+          },
+          "remoteExecution": {
+            "const": "ANSWERED"
+          }
+        },
+        "required": [
+          "state",
+          "remoteExecution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteCancel": {
+            "const": "ACKNOWLEDGED"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P41",
+      "if": {
+        "properties": {
+          "remoteCancel": {
+            "const": "ACKNOWLEDGED"
+          }
+        },
+        "required": [
+          "remoteCancel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "CANCELLED"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P40",
+      "if": {
+        "properties": {
+          "remoteExecution": {
+            "const": "NOT_SENT"
+          }
+        },
+        "required": [
+          "remoteExecution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "attempts": {
+            "const": 0
+          },
+          "remoteCancel": {
+            "const": "NOT_REQUESTED"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P40",
+      "if": {
+        "properties": {
+          "remoteCancel": {
+            "const": "REQUESTED"
+          }
+        },
+        "required": [
+          "remoteCancel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "NEGOTIATING",
+              "RUNNING",
+              "INPUT_REQUIRED",
+              "AUTH_REQUIRED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P27",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "SUCCEEDED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outputDigest": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "outputDigest": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P70",
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "SUCCEEDED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "FAILED",
+              "OUTCOME_UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "endedAt": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "endedAt": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P29",
+      "if": {
+        "properties": {
+          "remoteExecution": {
+            "const": "ANSWERED"
+          }
+        },
+        "required": [
+          "remoteExecution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "attempts": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P40",
+      "if": {
+        "properties": {
+          "remoteCancel": {
+            "const": "NO_ANSWER"
+          }
+        },
+        "required": [
+          "remoteCancel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "enum": [
+              "SUCCEEDED",
+              "TIMED_OUT",
+              "FAILED",
+              "OUTCOME_UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P74",
+      "if": {
+        "properties": {
+          "reasonCode": {
+            "const": "CANCEL_NOT_CONFIRMED"
+          }
+        },
+        "required": [
+          "reasonCode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteCancel": {
+            "enum": [
+              "REFUSED",
+              "NOT_SUPPORTED",
+              "NO_ANSWER"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P74",
+      "if": {
+        "properties": {
+          "state": {
+            "const": "OUTCOME_UNKNOWN"
+          },
+          "reasonCode": {
+            "const": "DEADLINE_EXCEEDED"
+          }
+        },
+        "required": [
+          "state",
+          "reasonCode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "remoteCancel": {
+            "const": "NOT_REQUESTED"
+          }
+        }
+      }
+    }
+  ]
+}
