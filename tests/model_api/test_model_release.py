@@ -125,7 +125,7 @@ def test_lock_and_predecessor_release_entries_are_immutable_and_additive():
     new = load_json(ROOT / "contracts/release-manifest.json")
     entries = {row["path"]: row for row in new["entries"]}
     assert len(entries) == len(new["entries"])
-    assert new["extensionPacketIds"] == ["CON-007", "CON-FIX-001", "CON-MODEL-001", "CON-PROTOCOL-001"]
+    assert new["extensionPacketIds"] == ["CON-007", "CON-FIX-001", "CON-MODEL-001", "CON-PROTOCOL-001", "CON-PROTOCOL-002"]
     for entry in old["entries"]:
         assert entry["path"] in entries
         if entry["path"] != "generated/contract-index.json":

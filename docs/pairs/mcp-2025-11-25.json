@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "harness.planeon.ai/protocol-pair/v1alpha1",
+  "protocol": "mcp",
+  "revision": "2025-11-25",
+  "transport": {
+    "binding": "Streamable HTTP",
+    "headers": [
+      "Authorization",
+      "Accept",
+      "Content-Type",
+      "MCP-Protocol-Version",
+      "MCP-Session-Id",
+      "Last-Event-ID"
+    ],
+    "handshake": true,
+    "session": "one for each call, if the far side gives an id",
+    "resume": true,
+    "rules": [
+      "W02",
+      "W03",
+      "W26",
+      "W27",
+      "W28"
+    ]
+  },
+  "messages": [
+    {
+      "name": "initialize",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "CONNECTION",
+      "rule": "W26",
+      "note": "before RUNNING; also first at a validation"
+    },
+    {
+      "name": "notifications/initialized",
+      "direction": "OUT",
+      "kind": "NOTIFICATION",
+      "use": "CONNECTION",
+      "rule": "W26",
+      "note": null
+    },
+    {
+      "name": "tools/list",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "VALIDATION",
+      "rule": "W15",
+      "note": null
+    },
+    {
+      "name": "tools/call",
+      "direction": "OUT",
+      "kind": "REQUEST",
+      "use": "CALL",
+      "rule": "W07",
+      "note": "one for each attempt, with a new id"
+    },
+    {
+      "name": "HTTP GET with Last-Event-ID",
+      "direction": "OUT",
+      "kind": "HTTP",
+      "use": "RESUME",
+      "rule": "W27",
+      "note": "same attempt"
+    },
+    {
+      "name": "notifications/cancelled",
+      "direction": "OUT",
+      "kind": "NOTIFICATION",
+      "use": "CANCEL",
+      "rule": "W31",
+      "note": "at most one for a call (P40)"
+    },
+    {
+      "name": "HTTP DELETE with MCP-Session-Id",
+      "direction": "OUT",
+      "kind": "HTTP",
+      "use": "SESSION_END",
+      "rule": "W29",
+      "note": "after the end; not at the deadline or later, not after REVOKED"
+    },
+    {
+      "name": "ping",
+      "direction": "IN",
+      "kind": "REQUEST",
+      "use": "ANSWERED_EMPTY",
+      "rule": "W30",
+      "note": null
+    },
+    {
+      "name": "notifications/progress",
+      "direction": "IN",
+      "kind": "NOTIFICATION",
+      "use": "PROGRESS",
+      "rule": "W10",
+      "note": "not asked for"
+    },
+    {
+      "name": "notifications/message",
+      "direction": "IN",
+      "kind": "NOTIFICATION",
+      "use": "PROGRESS",
+      "rule": "W10",
+      "note": "the server may send it unasked"
+    },
+    {
+      "name": "notifications/tools/list_changed",
+      "direction": "IN",
+      "kind": "NOTIFICATION",
+      "use": "NOTHING",
+      "rule": "W12",
+      "note": "the list is read anew at each health check"
+    }
+  ],
+  "refused": [
+    {
+      "name": "ping",
+      "direction": "OUT",
+      "why": "not needed; health is the validation again",
+      "ifItComes": null
+    },
+    {
+      "name": "HTTP GET without Last-Event-ID",
+      "direction": "OUT",
+      "why": "no stream beside the call",
+      "ifItComes": null
+    },
+    {
+      "name": "logging/setLevel",
+      "direction": "OUT",
+      "why": "not needed",
+      "ifItComes": null
+    },
+    {
+      "name": "prompts/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "prompts/get",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/templates/list",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/read",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/subscribe",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "resources/unsubscribe",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "completion/complete",
+      "direction": "OUT",
+      "why": "only tools",
+      "ifItComes": null
+    },
+    {
+      "name": "tasks/get",
+      "direction": "BOTH",
+      "why": "experimental; not used",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "tasks/result",
+      "direction": "BOTH",
+      "why": "same",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "tasks/list",
+      "direction": "BOTH",
+      "why": "same",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "tasks/cancel",
+      "direction": "BOTH",
+      "why": "same",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "roots/list",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "sampling/createMessage",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "elicitation/create",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "error -32601"
+    },
+    {
+      "name": "notifications/prompts/list_changed",
+      "direction": "IN",
+      "why": "only tools",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/resources/list_changed",
+      "direction": "IN",
+      "why": "only tools",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/resources/updated",
+      "direction": "IN",
+      "why": "only tools",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/elicitation/complete",
+      "direction": "IN",
+      "why": "not declared",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/tasks/status",
+      "direction": "BOTH",
+      "why": "tasks are not used",
+      "ifItComes": "NOTHING"
+    },
+    {
+      "name": "notifications/roots/list_changed",
+      "direction": "OUT",
+      "why": "roots are not declared",
+      "ifItComes": null
+    },
+    {
+      "name": "tools with execution.taskSupport required",
+      "direction": "BOTH",
+      "why": "needs a task",
+      "ifItComes": "LOSSY_TRANSLATION, loss TASK"
+    }
+  ],
+  "answers": [
+    {
+      "when": "the GET that takes up a stream: refused with any status, answered without a stream, or no answer",
+      "means": "LOST",
+      "rule": "W27",
+      "note": "the rows on a status below hold for the POST of tools/call; after a 404 no further attempt (W28)"
+    },
+    {
+      "when": "the POST of our reply to a request of the server: refused, redirected, or no answer",
+      "means": "NOTHING",
+      "rule": "W30",
+      "note": "a 404 counts for W28"
+    },
+    {
+      "when": "HTTP 401, or 403 whose challenge names insufficient_scope",
+      "means": "AUTH_REQUEST",
+      "rule": "W08",
+      "note": "a proxy's 401, 403 or 407 cannot be told from the far side's"
+    },
+    {
+      "when": "result of the text's form, isError missing or false",
+      "means": "RESULT",
+      "rule": "W07",
+      "note": null
+    },
+    {
+      "when": "result of the text's form, isError true",
+      "means": "ERROR",
+      "rule": "W07",
+      "note": "its text is not passed on (P45)"
+    },
+    {
+      "when": "error -32042",
+      "means": "INPUT_REQUEST",
+      "rule": "W07",
+      "note": "the server wants input at an address; the address is not passed on"
+    },
+    {
+      "when": "error, any other code",
+      "means": "ERROR",
+      "rule": "W07",
+      "note": "also one without an id, only if the status is none of 408, 429, 5xx (W07)"
+    },
+    {
+      "when": "HTTP 404, its body whole, to the POST with a session id",
+      "means": "ERROR",
+      "rule": "W08",
+      "note": "the session is over; no new one is opened within the call"
+    },
+    {
+      "when": "an event of a stream with empty data or none",
+      "means": "NOTHING",
+      "rule": "W09",
+      "note": "its id and its retry count for W27"
+    },
+    {
+      "when": "HTTP 408, 429 or 5xx without a JSON-RPC response of the call",
+      "means": "LOST",
+      "rule": "W08",
+      "note": "it can come from something in between; a further attempt not before its Retry-After"
+    },
+    {
+      "when": "another HTTP 4xx without one, its body whole; a stream that ended in good order is one",
+      "means": "ERROR",
+      "rule": "W08",
+      "note": "cut off it is LOST"
+    },
+    {
+      "when": "HTTP 3xx with its whole body, a stream that ended in good order too; or 2xx whose whole body, no stream, holds none",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W08",
+      "note": null
+    },
+    {
+      "when": "with 2xx a whole body, or an event with data, that is not strict JSON; with any status an answer to our request that is not of the text's form",
+      "means": "PROTOCOL_ERROR",
+      "rule": "W09",
+      "note": "an unknown kind of content is not meant (W20); what a broken connection cut off is not judged"
+    },
+    {
+      "when": "a stream that came with 2xx ends or breaks without an answer, and the last event id of this attempt is one that W27 takes",
+      "means": "NOTHING",
+      "rule": "W27",
+      "note": "taken up again in the same attempt"
+    },
+    {
+      "when": "the connection breaks, or a stream that came with 2xx ends, without an answer, and there is no such id",
+      "means": "LOST",
+      "rule": "W27",
+      "note": null
+    }
+  ],
+  "cancelAnswers": [
+    {
+      "when": "HTTP 2xx to the notification",
+      "means": "CANCEL_RECEIVED",
+      "remoteCancel": "REQUESTED",
+      "rule": "W31",
+      "note": null
+    },
+    {
+      "when": "HTTP 408, 429, 5xx or 3xx, or no answer",
+      "means": "NOTHING",
+      "remoteCancel": "REQUESTED",
+      "rule": "W31",
+      "note": "no word: it can come from something in between"
+    },
+    {
+      "when": "another HTTP 4xx, its body whole",
+      "means": "CANCEL_REFUSED",
+      "remoteCancel": "REFUSED",
+      "rule": "W31",
+      "note": "401 and 403 from the header lines (W08); a proxy's 401, 403 or 407 cannot be told from the server's"
+    },
+    {
+      "when": "a result or an error of the call afterwards",
+      "means": "by answers",
+      "remoteCancel": "see P42 and P73",
+      "rule": "W31",
+      "note": null
+    }
+  ],
+  "validation": [
+    {
+      "when": "in each step first: the address or a redirect, no connection or LOST by any rule, the certificate, 401 or 403; for the DELETE none of them, for our reply only the address and the certificate (W30)",
+      "means": "ADDRESS_REFUSED, ENDPOINT_UNREACHABLE, IDENTITY_MISMATCH",
+      "rule": "W14",
+      "note": "each by its line in W14"
+    },
+    {
+      "when": "1. initialize: protocolVersion of the answer is not 2025-11-25, or error -32602",
+      "means": "REVISION_REFUSED",
+      "rule": "W14",
+      "note": null
+    },
+    {
+      "when": "2. capabilities lacks tools",
+      "means": "MANIFEST_MISMATCH",
+      "rule": "W14",
+      "note": null
+    },
+    {
+      "when": "3. notifications/initialized, then tools/list to its last page; a form that is not the text's",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W15",
+      "note": null
+    },
+    {
+      "when": "4. each capability of the manifest against the list",
+      "means": "MANIFEST_MISMATCH, SCHEMA_MISMATCH, LOSSY_TRANSLATION",
+      "rule": "W16 to W19",
+      "note": null
+    },
+    {
+      "when": "5. HTTP DELETE, if a session id was given",
+      "means": "NOTHING",
+      "rule": "W29",
+      "note": "whatever its answer; also after a finding"
+    },
+    {
+      "when": "in each step last, but not for the DELETE and not for our reply (W30): an error that no row and no rule names, another HTTP 4xx, or an answer not of the text's form",
+      "means": "SCHEMA_MISMATCH",
+      "rule": "W14",
+      "note": null
+    }
+  ],
+  "output": {
+    "object": [
+      "content",
+      "structuredContent"
+    ],
+    "parts": [
+      "text",
+      "image",
+      "audio",
+      "resource_link",
+      "resource"
+    ],
+    "anotherPart": "LOSSY_TRANSLATION",
+    "dropped": [
+      "_meta"
+    ],
+    "rule": "W20"
+  }
+}

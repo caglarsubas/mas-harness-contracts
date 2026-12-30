@@ -1,0 +1,853 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://harness.planeon.ai/fixtures/protocol-pairs/trace.schema.json",
+ "title": "ProtocolWireTraces",
+ "$comment": "The form of the traces and nothing else. No rule of a protocol stands here. Words of a state or a reason are those of CON-PROTOCOL-001's common.schema.json.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "traces",
+  "notReached"
+ ],
+ "properties": {
+  "traces": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 200,
+   "items": {
+    "$ref": "#/$defs/trace"
+   }
+  },
+  "notReached": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 207,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "why"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/reachId"
+     },
+     "why": {
+      "$ref": "#/$defs/sentence"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "time": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 3600000
+  },
+  "sentence": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300
+  },
+  "reachId": {
+   "type": "string",
+   "pattern": "^(?:[NOA]\\.[mxsacv][0-9]{2}|W[0-9]{2})$"
+  },
+  "rowId": {
+   "type": "string",
+   "pattern": "^[NOA]\\.[mx][0-9]{2}$"
+  },
+  "callId": {
+   "type": "string",
+   "pattern": "^c[1-9]$"
+  },
+  "http": {
+   "type": "string",
+   "pattern": "^h[1-9][0-9]?$"
+  },
+  "url": {
+   "type": "string",
+   "maxLength": 300,
+   "pattern": "^https?://[a-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/-]*)?$"
+  },
+  "headers": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "maxLength": 300
+   }
+  },
+  "schemaDocument": {
+   "type": [
+    "object",
+    "boolean"
+   ]
+  },
+  "content": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "form",
+      "json"
+     ],
+     "properties": {
+      "form": {
+       "const": "JSON"
+      },
+      "json": {}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "form",
+      "raw"
+     ],
+     "properties": {
+      "form": {
+       "const": "RAW"
+      },
+      "raw": {
+       "type": "string",
+       "maxLength": 2000
+      }
+     }
+    }
+   ]
+  },
+  "trace": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "pair",
+    "kind",
+    "text",
+    "reaches",
+    "given",
+    "calls",
+    "steps",
+    "expect"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^T[0-9]{3}$"
+    },
+    "pair": {
+     "enum": [
+      "mcp-2026-07-28",
+      "mcp-2025-11-25",
+      "a2a-1.0"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "CALL",
+      "VALIDATION",
+      "HEALTH"
+     ]
+    },
+    "text": {
+     "$ref": "#/$defs/sentence"
+    },
+    "reaches": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 64,
+     "items": {
+      "$ref": "#/$defs/reachId"
+     },
+     "uniqueItems": true
+    },
+    "given": {
+     "$ref": "#/$defs/given"
+    },
+    "calls": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/$defs/call"
+     }
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 80,
+     "items": {
+      "$ref": "#/$defs/step"
+     }
+    },
+    "expect": {
+     "$ref": "#/$defs/expect"
+    }
+   }
+  },
+  "given": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "url",
+    "credential",
+    "health",
+    "capabilities"
+   ],
+   "properties": {
+    "url": {
+     "$ref": "#/$defs/url"
+    },
+    "credential": {
+     "type": "boolean"
+    },
+    "health": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "enum": [
+        "GOOD",
+        "LOST"
+       ]
+      }
+     ]
+    },
+    "capabilities": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "remoteName",
+       "inputSchema",
+       "outputSchema"
+      ],
+      "properties": {
+       "remoteName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       },
+       "inputSchema": {
+        "$ref": "#/$defs/schemaDocument"
+       },
+       "outputSchema": {
+        "$ref": "#/$defs/schemaDocument"
+       }
+      }
+     }
+    }
+   }
+  },
+  "call": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "call",
+    "remoteName",
+    "arguments",
+    "deadline"
+   ],
+   "properties": {
+    "call": {
+     "$ref": "#/$defs/callId"
+    },
+    "remoteName": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 128
+    },
+    "arguments": {
+     "type": "object"
+    },
+    "deadline": {
+     "$ref": "#/$defs/time"
+    }
+   }
+  },
+  "step": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "what",
+      "call"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "ask"
+      },
+      "what": {
+       "enum": [
+        "INVOKE",
+        "CANCEL",
+        "VALIDATE",
+        "HEALTH"
+       ]
+      },
+      "call": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/callId"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "call",
+      "attempt",
+      "url",
+      "why"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "noconnect"
+      },
+      "call": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/callId"
+        }
+       ]
+      },
+      "attempt": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 4
+        }
+       ]
+      },
+      "url": {
+       "$ref": "#/$defs/url"
+      },
+      "why": {
+       "enum": [
+        "ADDRESS_NOT_ALLOWED",
+        "CERTIFICATE",
+        "NO_CONNECTION"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http",
+      "call",
+      "attempt",
+      "method",
+      "url",
+      "headers",
+      "body"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "out"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      },
+      "call": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/callId"
+        }
+       ]
+      },
+      "attempt": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 4
+        }
+       ]
+      },
+      "method": {
+       "enum": [
+        "GET",
+        "POST",
+        "DELETE"
+       ]
+      },
+      "url": {
+       "$ref": "#/$defs/url"
+      },
+      "headers": {
+       "$ref": "#/$defs/headers"
+      },
+      "body": {}
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http",
+      "status",
+      "headers"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "status"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      },
+      "status": {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 599
+      },
+      "headers": {
+       "$ref": "#/$defs/headers"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http",
+      "content"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "body"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      },
+      "content": {
+       "$ref": "#/$defs/content"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http",
+      "id",
+      "retry",
+      "content"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "event"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      },
+      "id": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "maxLength": 400
+        }
+       ]
+      },
+      "retry": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 600000
+        }
+       ]
+      },
+      "content": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/content"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "comment"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http",
+      "how"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "end"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      },
+      "how": {
+       "enum": [
+        "CLOSED",
+        "BROKEN",
+        "BROKEN_BEFORE_FIRST_BYTE"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "http"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "close"
+      },
+      "http": {
+       "$ref": "#/$defs/http"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind",
+      "word"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "registry"
+      },
+      "word": {
+       "enum": [
+        "DISABLED",
+        "REVOKED"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "t",
+      "kind"
+     ],
+     "properties": {
+      "t": {
+       "$ref": "#/$defs/time"
+      },
+      "kind": {
+       "const": "restart"
+      }
+     }
+    }
+   ]
+  },
+  "expect": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "calls",
+    "check",
+    "mustNotGoOut"
+   ],
+   "properties": {
+    "calls": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/$defs/outcome"
+     }
+    },
+    "check": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/check"
+      }
+     ]
+    },
+    "mustNotGoOut": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "row",
+       "from"
+      ],
+      "properties": {
+       "row": {
+        "$ref": "#/$defs/rowId"
+       },
+       "from": {
+        "$ref": "#/$defs/time"
+       }
+      }
+     }
+    }
+   }
+  },
+  "outcome": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "call",
+    "state",
+    "reason",
+    "remoteExecution",
+    "remoteCancel",
+    "attempts",
+    "restedAs",
+    "output",
+    "endsFrom",
+    "endsUntil"
+   ],
+   "properties": {
+    "call": {
+     "$ref": "#/$defs/callId"
+    },
+    "state": {
+     "enum": [
+      "SUCCEEDED",
+      "CANCELLED",
+      "TIMED_OUT",
+      "FAILED",
+      "OUTCOME_UNKNOWN"
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "enum": [
+        "ADDRESS_REFUSED",
+        "CANCELLED_BY_CALLER",
+        "CANCEL_NOT_CONFIRMED",
+        "CONNECTION_LOST",
+        "DEADLINE_EXCEEDED",
+        "ENDPOINT_UNREACHABLE",
+        "ENDPOINT_WITHDRAWN",
+        "GATEWAY_RESTARTED",
+        "IDENTITY_MISMATCH",
+        "LOSSY_TRANSLATION",
+        "OUTPUT_INVALID",
+        "OUTPUT_TOO_LARGE",
+        "REMOTE_CANCELLED",
+        "REMOTE_ERROR",
+        "REMOTE_PROTOCOL_ERROR",
+        "REVISION_REFUSED"
+       ]
+      }
+     ]
+    },
+    "remoteExecution": {
+     "enum": [
+      "NOT_SENT",
+      "POSSIBLE",
+      "ANSWERED"
+     ]
+    },
+    "remoteCancel": {
+     "enum": [
+      "NOT_REQUESTED",
+      "REQUESTED",
+      "ACKNOWLEDGED",
+      "REFUSED",
+      "NOT_SUPPORTED",
+      "NO_ANSWER"
+     ]
+    },
+    "attempts": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4
+    },
+    "restedAs": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "enum": [
+        "INPUT_REQUIRED",
+        "AUTH_REQUIRED"
+       ]
+      }
+     ]
+    },
+    "output": {},
+    "endsFrom": {
+     "$ref": "#/$defs/time"
+    },
+    "endsUntil": {
+     "$ref": "#/$defs/time"
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "result",
+    "reason",
+    "lostSemantics"
+   ],
+   "properties": {
+    "result": {
+     "enum": [
+      "VERIFIED",
+      "INCOMPATIBLE",
+      "HEALTH_KEPT",
+      "HEALTH_LOST",
+      "HEALTH_RESTORED"
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "enum": [
+        "SCHEMA_MISMATCH",
+        "IDENTITY_MISMATCH",
+        "ADDRESS_REFUSED",
+        "REVISION_REFUSED",
+        "MANIFEST_MISMATCH",
+        "ENDPOINT_UNREACHABLE",
+        "GATEWAY_RESTARTED",
+        "LOSSY_TRANSLATION",
+        "HEALTH_LOST",
+        "DISABLED_BY_REGISTRY",
+        "REVOKED_BY_REGISTRY"
+       ]
+      }
+     ]
+    },
+    "lostSemantics": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "items": {
+      "enum": [
+       "CANCELLATION",
+       "AUTH",
+       "TASK",
+       "ERROR"
+      ]
+     },
+     "uniqueItems": true
+    }
+   }
+  }
+ }
+}
