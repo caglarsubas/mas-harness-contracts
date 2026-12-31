@@ -27,18 +27,33 @@ class GuardTests(unittest.TestCase):
 
     def test_zero_bill_negative_workflow_fixture_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="con-001-zero-bill-") as directory:
-            root = Path(directory)
-            workflow = root / ".github/workflows/verify.yml"
-            workflow.parent.mkdir(parents=True)
-            workflow.write_text(
-                "permissions:\n  contents: read\n"
-                "jobs:\n  verify:\n    runs-on: ubuntu-latest\n"
-                "    steps:\n      - uses: actions/cache@v4\n",
-                encoding="utf-8",
-            )
-            violations = zero_bill_scan.scan(root)
-            self.assertTrue(any("ubuntu-latest" in item for item in violations))
-            self.assertTrue(any("actions/cache" in item for item in violations))
+            base = Path(directory)
+            for name in ("plain", "empty", "hosted", "nested", "file", "linked-file", "linked-directory", "linked-parent", "broken"):
+                (base / name).mkdir()
+            (base / "empty/.github/workflows").mkdir(parents=True)
+            for name, relative in (("hosted", "verify.yml"), ("nested", "more/other.txt")):
+                path = base / name / ".github/workflows" / relative
+                path.parent.mkdir(parents=True)
+                path.write_text("on: pull_request\n", encoding="utf-8")
+            (base / "file/.github").mkdir()
+            (base / "file/.github/workflows").write_text("on: pull_request\n", encoding="utf-8")
+            (base / "linked-file/.github/workflows").mkdir(parents=True)
+            (base / "linked-file/.github/workflows/verify.yml").symlink_to(base / "hosted/.github/workflows/verify.yml")
+            (base / "linked-directory/.github").mkdir()
+            (base / "linked-directory/.github/workflows").symlink_to(base / "hosted/.github/workflows")
+            (base / "linked-parent/.github").symlink_to(base / "hosted/.github")
+            (base / "broken/.github").mkdir()
+            (base / "broken/.github/workflows").symlink_to(base / "absent")
+            for name in ("plain", "empty"):
+                self.assertEqual(zero_bill_scan.scan(base / name), [], name)
+            for name in ("hosted", "nested", "file", "linked-file"):
+                violations = zero_bill_scan.scan(base / name)
+                self.assertEqual(len(violations), 1, name)
+                self.assertIn("workflow files are forbidden", violations[0], name)
+            for name in ("linked-directory", "linked-parent", "broken"):
+                violations = zero_bill_scan.scan(base / name)
+                self.assertEqual(violations, ["a linked .github or workflow directory is forbidden"], name)
+        self.assertEqual(zero_bill_scan.scan(Path(__file__).resolve().parents[1]), [])
 
 
 if __name__ == "__main__":
