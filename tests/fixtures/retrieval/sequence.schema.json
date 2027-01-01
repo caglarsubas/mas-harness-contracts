@@ -1,0 +1,1114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "A sequence of steps of the word search, and a file of vectors",
+ "$comment": "Times are milliseconds from 2030-01-01T00:00:00Z, by one clock, and never go back. A sequence belongs to one tenant. A good vector breaks no rule; a bad one breaks the rule that it names. A file of vectors has the form $defs/file.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "rule",
+  "good",
+  "organizationId",
+  "services",
+  "limitMs",
+  "passages",
+  "steps"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 128
+  },
+  "rule": {
+   "$ref": "#/$defs/rule"
+  },
+  "good": {
+   "type": "boolean"
+  },
+  "also": {
+   "$comment": "further rules that the same fault breaks, by the page; only in a bad vector",
+   "type": "array",
+   "minItems": 1,
+   "uniqueItems": true,
+   "items": {
+    "$ref": "#/$defs/rule"
+   }
+  },
+  "organizationId": {
+   "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/organizationId"
+  },
+  "services": {
+   "$comment": "the service that makes the last check, and the one that delivers",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "checks",
+    "delivers"
+   ],
+   "properties": {
+    "checks": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/service"
+    },
+    "delivers": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/service"
+    }
+   }
+  },
+  "limitMs": {
+   "$comment": "the tenant's limit of RT16",
+   "type": "integer",
+   "minimum": 0
+  },
+  "passages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/passage"
+   }
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/step"
+   },
+   "minItems": 1
+  }
+ },
+ "if": {
+  "properties": {
+   "good": {
+    "const": true
+   }
+  },
+  "required": [
+   "good"
+  ]
+ },
+ "then": {
+  "not": {
+   "required": [
+    "also"
+   ]
+  }
+ },
+ "$defs": {
+  "part": {
+   "enum": [
+    "STORE",
+    "PERMISSION",
+    "WITHDRAWN_LIST",
+    "EVENTS",
+    "CHECKING_SERVICE",
+    "EVIDENCE_STORE"
+   ]
+  },
+  "rule": {
+   "type": "string",
+   "pattern": "^RT(?:0[1-9]|[12][0-9]|3[0-8])$(?![\\s\\S])"
+  },
+  "floor": {
+   "$comment": "the least share of the telling words, a fraction from over 0 to 1",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "numerator",
+    "denominator"
+   ],
+   "properties": {
+    "numerator": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "denominator": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "row": {
+   "$comment": "a source with its id and its class, or a class alone",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "class"
+   ],
+   "properties": {
+    "source": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/sourceId"
+    },
+    "class": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 128
+    }
+   }
+  },
+  "call": {
+   "$comment": "one question to the permission service; reply null: none came. person and organizationId only if the reply names others than were asked for. obligations: how many hang on the yes",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "route",
+    "rows",
+    "reply"
+   ],
+   "properties": {
+    "route": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 128
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/row"
+     }
+    },
+    "reply": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "decisionId",
+        "evaluatedAt",
+        "expiresAt",
+        "rows"
+       ],
+       "properties": {
+        "decisionId": {
+         "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/decisionId"
+        },
+        "evaluatedAt": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "expiresAt": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "person": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 64
+        },
+        "organizationId": {
+         "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/organizationId"
+        },
+        "rows": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "class",
+           "allowed"
+          ],
+          "properties": {
+           "source": {
+            "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/sourceId"
+           },
+           "class": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+           },
+           "allowed": {
+            "type": "boolean"
+           },
+           "obligations": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "passage": {
+   "$comment": "a passage that the steps name; its text and digest are true",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "reference",
+    "text"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "reference": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/passage-reference.schema.json"
+    },
+    "text": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/text"
+    }
+   }
+  },
+  "document": {
+   "$comment": "a single vector: value is judged as the form says. given holds what the value alone does not tell: tenant, person and request of a retrieve-answer",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "rule",
+    "good",
+    "form",
+    "value"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 128
+    },
+    "rule": {
+     "$ref": "#/$defs/rule"
+    },
+    "good": {
+     "type": "boolean"
+    },
+    "also": {
+     "$comment": "further rules that the same fault breaks, by the page; only in a bad vector",
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/rule"
+     }
+    },
+    "form": {
+     "enum": [
+      "passage-reference",
+      "retrieve-request",
+      "retrieve-answer",
+      "refusal",
+      "resolve-request",
+      "resolve-answer",
+      "answer-ending",
+      "withheld-evidence",
+      "citation",
+      "word-count"
+     ]
+    },
+    "given": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "organizationId",
+      "person",
+      "request"
+     ],
+     "properties": {
+      "organizationId": {
+       "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/organizationId"
+      },
+      "person": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 64
+      },
+      "request": {
+       "type": "object"
+      }
+     }
+    },
+    "value": {
+     "type": "object"
+    }
+   },
+   "if": {
+    "properties": {
+     "good": {
+      "const": true
+     }
+    },
+    "required": [
+     "good"
+    ]
+   },
+   "then": {
+    "not": {
+     "required": [
+      "also"
+     ]
+    }
+   }
+  },
+  "citation": {
+   "$comment": "the place that a sentence rests on, and the place that is cited",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "expected",
+    "cited"
+   ],
+   "properties": {
+    "expected": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/passage-reference.schema.json"
+    },
+    "cited": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/passage-reference.schema.json"
+    }
+   }
+  },
+  "word-count": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "telling",
+    "matched",
+    "floor",
+    "found"
+   ],
+   "properties": {
+    "telling": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "matched": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "floor": {
+     "$ref": "#/$defs/floor"
+    },
+    "found": {
+     "type": "boolean"
+    }
+   }
+  },
+  "file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schemaVersion"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "const": "harness.planeon.ai/retrieval-vectors/v1alpha1"
+    },
+    "documents": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/document"
+     }
+    },
+    "sequences": {
+     "type": "array",
+     "items": {
+      "$ref": "#"
+     }
+    }
+   }
+  },
+  "step": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/step-accept"
+    },
+    {
+     "$ref": "#/$defs/step-activate"
+    },
+    {
+     "$ref": "#/$defs/step-withdraw"
+    },
+    {
+     "$ref": "#/$defs/step-forget"
+    },
+    {
+     "$ref": "#/$defs/step-grant"
+    },
+    {
+     "$ref": "#/$defs/step-revoke"
+    },
+    {
+     "$ref": "#/$defs/step-stop"
+    },
+    {
+     "$ref": "#/$defs/step-start"
+    },
+    {
+     "$ref": "#/$defs/step-ontology"
+    },
+    {
+     "$ref": "#/$defs/step-crash"
+    },
+    {
+     "$ref": "#/$defs/step-search"
+    },
+    {
+     "$ref": "#/$defs/step-resolve"
+    },
+    {
+     "$ref": "#/$defs/step-model"
+    },
+    {
+     "$ref": "#/$defs/step-check"
+    },
+    {
+     "$ref": "#/$defs/step-end"
+    },
+    {
+     "$ref": "#/$defs/step-send"
+    },
+    {
+     "$ref": "#/$defs/step-stored"
+    },
+    {
+     "$ref": "#/$defs/step-record-accepted"
+    },
+    {
+     "$ref": "#/$defs/step-outbox"
+    }
+   ]
+  },
+  "step-accept": {
+   "$comment": "a version of a source is accepted; kind says what it is; without class the source is a class of its own; hiddenFrom names persons who may not see this version",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "source",
+    "version",
+    "kind"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "accept"
+    },
+    "source": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/sourceId"
+    },
+    "version": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/documentVersion"
+    },
+    "kind": {
+     "enum": [
+      "TEXT",
+      "MARKDOWN",
+      "JSON",
+      "NDJSON",
+      "CSV"
+     ]
+    },
+    "class": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "attributes": {
+     "type": "object"
+    },
+    "hiddenFrom": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+     }
+    }
+   }
+  },
+  "step-activate": {
+   "$comment": "the swap: the generation holds the newest version of each source that was accepted up to the time through and is not withdrawn; floor belongs to it",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "generation",
+    "through",
+    "floor"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "activate"
+    },
+    "generation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/generationId"
+    },
+    "through": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "floor": {
+     "$ref": "#/$defs/floor"
+    }
+   }
+  },
+  "step-withdraw": {
+   "$comment": "a source is withdrawn",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "source"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "withdraw"
+    },
+    "source": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/sourceId"
+    }
+   }
+  },
+  "step-forget": {
+   "$comment": "the text of a version is no longer kept",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "source",
+    "version"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "forget"
+    },
+    "source": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/sourceId"
+    },
+    "version": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/documentVersion"
+    }
+   }
+  },
+  "step-grant": {
+   "$comment": "a person gets a permission: SEARCH, a source by its id, or a class by its name",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "person",
+    "to"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "grant"
+    },
+    "person": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    }
+   }
+  },
+  "step-revoke": {
+   "$comment": "the same permission is taken away",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "person",
+    "to"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "revoke"
+    },
+    "person": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    }
+   }
+  },
+  "step-stop": {
+   "$comment": "a part gives no reply from here on",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "part"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "stop"
+    },
+    "part": {
+     "$ref": "#/$defs/part"
+    }
+   }
+  },
+  "step-start": {
+   "$comment": "the part runs again",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "part"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "start"
+    },
+    "part": {
+     "$ref": "#/$defs/part"
+    }
+   }
+  },
+  "step-ontology": {
+   "$comment": "another version of the ontology becomes active",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "version"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "ontology"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    }
+   }
+  },
+  "step-crash": {
+   "$comment": "the delivering service falls over and comes back at the next step",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "crash"
+    }
+   }
+  },
+  "step-search": {
+   "$comment": "a search and its reply. telling: the telling words of the question. matches: the passages that hold at least one of them, with their counts, whether or not they may be shown. startedBy PLATFORM: nobody asked; after: the operation that it follows",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation",
+    "person",
+    "request",
+    "telling",
+    "matches",
+    "answer"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "search"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "person": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "startedBy": {
+     "enum": [
+      "PERSON",
+      "PLATFORM"
+     ]
+    },
+    "after": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "request": {
+     "type": "object"
+    },
+    "telling": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "matches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "passage",
+       "matched",
+       "closeness"
+      ],
+      "properties": {
+       "passage": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+       },
+       "matched": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "closeness": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     }
+    },
+    "calls": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/call"
+     }
+    },
+    "answer": {
+     "type": "object"
+    }
+   }
+  },
+  "step-resolve": {
+   "$comment": "passages are read again. purpose LAST_CHECK: the delivering service does it in place of the last check",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "person",
+    "request",
+    "answer"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "resolve"
+    },
+    "person": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "purpose": {
+     "enum": [
+      "READ",
+      "LAST_CHECK"
+     ]
+    },
+    "request": {
+     "type": "object"
+    },
+    "answer": {
+     "type": "object"
+    }
+   }
+  },
+  "step-model": {
+   "$comment": "the model has answered. given: the passages that it got, in their order; names: those that the answer names, in the order of their first naming; [] none, null: the names cannot be read or one was not given",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation",
+    "given",
+    "names"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "model"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "given": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+     }
+    },
+    "names": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+     }
+    }
+   }
+  },
+  "step-check": {
+   "$comment": "the request for a last check, sent at the time at, and what the checking service hands over at answeredAt (without it: at once); answer null: no reply. status and raw are the reply's code and exact body. calls: the questions to the permission service; [] says that none was asked, no member that nothing is told. records: what was written to the outbox, told in the same way",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation",
+    "person",
+    "request",
+    "answer"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "check"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "person": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "request": {
+     "type": "object"
+    },
+    "calls": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/call"
+     }
+    },
+    "answeredAt": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "answer": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "status": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 599
+    },
+    "raw": {
+     "type": "string"
+    },
+    "records": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "step-end": {
+   "$comment": "the delivering service ends the operation with this answer-ending",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation",
+    "ending"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "end"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "ending": {
+     "type": "object"
+    }
+   }
+  },
+  "step-send": {
+   "$comment": "the answer's text goes out, for the first time or again, and the sending is over at the time at",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "send"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    }
+   }
+  },
+  "step-stored": {
+   "$comment": "where the answer's text is stored for delivery at this time; an empty list: nowhere",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "operation",
+    "places"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "stored"
+    },
+    "operation": {
+     "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+    },
+    "places": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "DELIVERY",
+       "TASK"
+      ]
+     }
+    }
+   }
+  },
+  "step-record-accepted": {
+   "$comment": "the evidence store accepts this record from the outbox",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "record"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "record-accepted"
+    },
+    "record": {
+     "type": "object"
+    }
+   }
+  },
+  "step-outbox": {
+   "$comment": "the random values of the records that wait in the outbox at this time",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "at",
+    "do",
+    "holds"
+   ],
+   "properties": {
+    "at": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "do": {
+     "const": "outbox"
+    },
+    "holds": {
+     "type": "array",
+     "items": {
+      "$ref": "../../../schemas/v1alpha1/retrieval/common.schema.json#/$defs/randomValue"
+     }
+    }
+   }
+  }
+ }
+}

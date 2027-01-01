@@ -1,0 +1,228 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Planeon knowledge retrieval API",
+    "version": "0.1.0",
+    "license": {
+      "name": "Apache-2.0"
+    },
+    "description": "CON-RETRIEVAL-001 source contracts of the word search. The rules RT01 to RT38 stand in docs/retrieval-api.md. This document shows no running search and names no server."
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "x-external-schema-resolution": false,
+  "paths": {
+    "/knowledge/v1/retrieve": {
+      "post": {
+        "operationId": "retrievePassages",
+        "summary": "Search the tenant's documents by words",
+        "description": "Tenant and person come from the proof of identity, never from the request (RT11). An index that is away or out of date is a refusal, never an empty list (RT03).",
+        "security": [
+          {
+            "localMutualTLS": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationId"
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/retrieval/retrieve-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "MATCHES with 1 to 16 passages, or NO_MATCH with none",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/retrieval/retrieve-answer.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RequestInvalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/SearchNotPermitted"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/knowledge/v1/passages:resolve": {
+      "post": {
+        "operationId": "resolvePassages",
+        "summary": "Read 1 to 16 passages again by their references",
+        "description": "The permission is asked at each reading (RT12). One result for each reference, in its order; the answer has at most 262144 bytes. This route is not for the last check (RT30).",
+        "security": [
+          {
+            "localMutualTLS": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/retrieval/resolve-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One result for each reference; at most 262144 bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/retrieval/resolve-answer.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RequestInvalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/knowledge/v1/answers:check": {
+      "post": {
+        "operationId": "checkAnswer",
+        "summary": "Make the last check before an answer is delivered",
+        "description": "Only the service that delivers the answer calls it (RT30). Every call asks for a fresh decision (RT38). The reply is an answer-ending alone; a withheld one is the same byte for byte whatever its reason (RT33).",
+        "security": [
+          {
+            "localMutualTLS": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationId"
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1alpha1/retrieval/resolve-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The ending, and nothing else. Refusals of the store or the permission show here as the withheld ending (RT35)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1alpha1/retrieval/answer-ending.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RequestInvalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "localMutualTLS": {
+        "type": "mutualTLS",
+        "description": "The calling program's identity; how tenant and person are proved is the trust plane's contract"
+      }
+    },
+    "parameters": {
+      "OperationId": {
+        "name": "Planeon-Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "The operation of the search or the answer. It is no member of the request.",
+        "schema": {
+          "$ref": "../schemas/v1alpha1/retrieval/common.schema.json#/$defs/operationId"
+        }
+      },
+      "CorrelationId": {
+        "name": "x-correlation-id",
+        "in": "header",
+        "required": false,
+        "description": "Required beside the header Planeon-Asked-By, the statement who asked: a call with a statement and without this header gets 401. A call with a person's own token does not need it.",
+        "schema": {
+          "$ref": "../schemas/v1alpha1/retrieval/common.schema.json#/$defs/uuid"
+        }
+      }
+    },
+    "responses": {
+      "RequestInvalid": {
+        "description": "REQUEST_INVALID: the request has not the closed form",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/retrieval/refusal.schema.json"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "No accepted proof of identity; no body"
+      },
+      "SearchNotPermitted": {
+        "description": "SEARCH_NOT_PERMITTED: this person may not search at all",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/retrieval/refusal.schema.json"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "INDEX_UNAVAILABLE, INDEX_STALE (search only) or PERMISSION_UNAVAILABLE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1alpha1/retrieval/refusal.schema.json"
+            }
+          }
+        }
+      }
+    }
+  }
+}

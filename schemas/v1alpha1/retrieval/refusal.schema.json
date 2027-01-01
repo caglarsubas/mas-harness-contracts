@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/refusal.schema.json",
+  "title": "RetrievalRefusal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasonCode",
+    "retryable"
+  ],
+  "properties": {
+    "reasonCode": {
+      "$ref": "common.schema.json#/$defs/refusalReason"
+    },
+    "retryable": {
+      "type": "boolean"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "reasonCode": {
+          "enum": [
+            "INDEX_UNAVAILABLE",
+            "INDEX_STALE",
+            "PERMISSION_UNAVAILABLE"
+          ]
+        },
+        "retryable": {
+          "const": true
+        }
+      }
+    },
+    {
+      "properties": {
+        "reasonCode": {
+          "enum": [
+            "SEARCH_NOT_PERMITTED",
+            "REQUEST_INVALID",
+            "PASSAGE_NOT_AVAILABLE",
+            "PASSAGE_MISMATCH"
+          ]
+        },
+        "retryable": {
+          "const": false
+        }
+      }
+    }
+  ]
+}

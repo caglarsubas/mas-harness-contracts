@@ -117,7 +117,7 @@ def test_full_predecessor_source_and_758_collected_test_identities_remain(reques
         assert path.is_file() and not path.is_symlink(), name
         if name not in exceptions:
             assert digest(path.read_bytes()) == changed.get(name, sha), name
-    predecessor = [item for item in request.session.items if not item.nodeid.startswith(("tests/model_api/", "tests/protocol/"))]
+    predecessor = [item for item in request.session.items if not item.nodeid.startswith(("tests/model_api/", "tests/protocol/", "tests/retrieval/"))]
     assert len(predecessor) == len({item.nodeid for item in predecessor}) == 758
     for item in request.session.items:
         assert not any(item.iter_markers(name="skip"))
@@ -140,7 +140,7 @@ def test_lock_and_predecessor_release_entries_are_immutable_and_additive():
     new = load_json(ROOT / "contracts/release-manifest.json")
     entries = {row["path"]: row for row in new["entries"]}
     assert len(entries) == len(new["entries"])
-    assert new["extensionPacketIds"] == ["CON-007", "CON-FIX-001", "CON-MODEL-001", "CON-PROTOCOL-001", "CON-PROTOCOL-002"]
+    assert new["extensionPacketIds"] == ["CON-007", "CON-FIX-001", "CON-MODEL-001", "CON-PROTOCOL-001", "CON-PROTOCOL-002", "CON-RETRIEVAL-001"]
     for entry in old["entries"]:
         assert entry["path"] in entries
         if entry["path"] != "generated/contract-index.json":

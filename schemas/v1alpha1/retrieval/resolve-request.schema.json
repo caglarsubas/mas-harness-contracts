@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/resolve-request.schema.json",
+  "title": "ResolveRequest, also the request of the last check",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "references"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "harness.planeon.ai/resolve-request/v1alpha1"
+    },
+    "references": {
+      "$ref": "common.schema.json#/$defs/references"
+    }
+  }
+}

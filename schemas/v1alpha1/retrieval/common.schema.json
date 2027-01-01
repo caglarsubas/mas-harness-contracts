@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/common.schema.json",
+  "title": "Shared forms and closed words of the word search",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$(?![\\s\\S])"
+    },
+    "sha256": {
+      "allOf": [
+        {
+          "$ref": "../lifecycle/common.schema.json#/$defs/sha256"
+        },
+        {
+          "pattern": "[^\\n]$(?![\\s\\S])"
+        }
+      ]
+    },
+    "timestamp": {
+      "allOf": [
+        {
+          "$ref": "../lifecycle/common.schema.json#/$defs/timestamp"
+        },
+        {
+          "pattern": "[^\\n]$(?![\\s\\S])"
+        }
+      ]
+    },
+    "service": {
+      "allOf": [
+        {
+          "$ref": "../lifecycle/common.schema.json#/$defs/stableId"
+        },
+        {
+          "pattern": "[^\\n]$(?![\\s\\S])"
+        }
+      ]
+    },
+    "organizationId": {
+      "allOf": [
+        {
+          "$ref": "../lifecycle/common.schema.json#/$defs/stableId"
+        },
+        {
+          "pattern": "[^\\n]$(?![\\s\\S])"
+        }
+      ]
+    },
+    "operationId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "decisionId": {
+      "type": "string",
+      "pattern": "^decision\\.[a-f0-9]{32}$(?![\\s\\S])"
+    },
+    "sourceId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "generationId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "documentVersion": {
+      "$comment": "SHA-256 of the document's bytes as received",
+      "$ref": "#/$defs/sha256"
+    },
+    "passageDigest": {
+      "$comment": "SHA-256 of the passage's bytes in the stored text",
+      "$ref": "#/$defs/sha256"
+    },
+    "randomValue": {
+      "$comment": "32 random bytes, new for each record",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "span": {
+      "$comment": "Bytes of the stored text; end is not part of it. end - start is 1 to 2048 (RT21), which this form cannot say.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048575
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        }
+      }
+    },
+    "question": {
+      "$comment": "1 to 2000 Unicode code points as sent, and at most 8000 bytes of UTF-8 (RT28); a code point has at most 4 bytes, so the form says both bounds; U+0000 and half of a surrogate pair alone are refused by the checker",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "text": {
+      "$comment": "1 to 2048 bytes of UTF-8; the form counts characters, the checker bytes (RT21)",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "passage-reference.schema.json"
+      }
+    },
+    "outcome": {
+      "enum": [
+        "MATCHES",
+        "NO_MATCH"
+      ]
+    },
+    "referenceState": {
+      "enum": [
+        "CURRENT",
+        "SUPERSEDED"
+      ]
+    },
+    "refusalReason": {
+      "enum": [
+        "INDEX_UNAVAILABLE",
+        "INDEX_STALE",
+        "PERMISSION_UNAVAILABLE",
+        "SEARCH_NOT_PERMITTED",
+        "REQUEST_INVALID",
+        "PASSAGE_NOT_AVAILABLE",
+        "PASSAGE_MISMATCH"
+      ]
+    },
+    "ending": {
+      "enum": [
+        "ANSWERED",
+        "NOT_ANSWERED",
+        "WITHHELD_AT_LAST_CHECK"
+      ]
+    },
+    "notAnsweredReason": {
+      "enum": [
+        "NO_MATCH",
+        "INDEX_UNAVAILABLE",
+        "INDEX_STALE",
+        "PERMISSION_UNAVAILABLE",
+        "SEARCH_NOT_PERMITTED",
+        "MODEL_UNAVAILABLE",
+        "BUDGET_EXHAUSTED",
+        "ANSWER_SOURCES_UNREADABLE",
+        "PASSAGE_SUPERSEDED",
+        "LAST_CHECK_UNAVAILABLE"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "SEARCH",
+        "LAST_CHECK"
+      ]
+    },
+    "withheldReason": {
+      "enum": [
+        "PERMISSION_GONE",
+        "NOT_CONFIRMED",
+        "SOURCE_WITHDRAWN_OR_NOT_KEPT"
+      ]
+    }
+  }
+}
