@@ -24,6 +24,15 @@ TRANSPORT_SHA = {
     "ci/verify-offline.sh": "778cb0faf59786dc31559e5d96a399d1e3bb26a4576e0ee9ff70e1f6546bd114",
     "ci/warm-source-isolation.sh": "f717f62fb1c9fdaec9eb594c733f25b17394bae6b90a311b9ccc08d4eaf9233b",
 }
+# CON-REPO-WORDS-001: the GitHub Actions workflow is gone, and these five files say so; every other baseline byte stays.
+REMOVED = {".github/workflows/verify.yml"}
+WORDS_SHA = {
+    "AGENTS.md": "0087b97431771f9899330ac04687a6a03f3b83bd18d76e22058f63c5b7b94e10",
+    "CONTRIBUTING.md": "9d72038dee3642b89266c3ced14b1f402aa74b663433ce8afec2c67d7e77227a",
+    "README.md": "39bee1e6c7a898beeb09782d0d3d91f1c2b01389d6558a2c6ca209b755c618ac",
+    "ci/zero_bill_scan.py": "92f89bc8823f0df6993ff580b1070d8f336af8101637c21ddbacb42de54fa164",
+    "tests/test_guards.py": "cbe42d41fba3ea09b6ae8c515d3d1346d4914bcb9fdf031296ab039bb63b64f7",
+}
 BEFORE = '''def _copy_generation_inputs(destination: Path) -> None:
     for relative in (
         "schemas", "openapi", "asyncapi", "src", "docs",
@@ -96,12 +105,18 @@ def test_full_predecessor_source_and_758_collected_test_identities_remain(reques
     assert baseline["commit"] == "fb365aabfd8c5560e064be5d97ff9f2bcc69c57c"
     exceptions = set(baseline["derivedPaths"]) | {"tests/golden/test_generated_contracts.py", "tests/model/test_lifecycle_contracts.py"}
     assert exceptions == {"scripts/generate_contracts.py", "scripts/check_generated.py", "generated/contract-index.json", "contracts/release-manifest.json", "tests/golden/test_generated_contracts.py", "tests/model/test_lifecycle_contracts.py"}
-    assert set(TRANSPORT_SHA) <= set(baseline["rawFileSha256"]) - exceptions
+    changed = TRANSPORT_SHA | WORDS_SHA
+    assert len(changed) == len(TRANSPORT_SHA) + len(WORDS_SHA)
+    assert set(changed) | REMOVED <= set(baseline["rawFileSha256"]) - exceptions
+    assert not set(changed) & REMOVED
     for name, sha in baseline["rawFileSha256"].items():
         path = ROOT / name
+        if name in REMOVED:
+            assert not path.exists() and not path.is_symlink(), name
+            continue
         assert path.is_file() and not path.is_symlink(), name
         if name not in exceptions:
-            assert digest(path.read_bytes()) == TRANSPORT_SHA.get(name, sha), name
+            assert digest(path.read_bytes()) == changed.get(name, sha), name
     predecessor = [item for item in request.session.items if not item.nodeid.startswith(("tests/model_api/", "tests/protocol/"))]
     assert len(predecessor) == len({item.nodeid for item in predecessor}) == 758
     for item in request.session.items:

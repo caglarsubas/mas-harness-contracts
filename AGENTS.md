@@ -20,6 +20,9 @@
 10. A future source port requires a revised `PORT_CANDIDATE` packet, path-level
     legal approval, an authorization ID, an exact mapping, and the corresponding
     `PORTING.yaml` record. Until then its `records` array stays empty.
-11. Use the packet's exact `codex/*` branch, open a pull request, monitor the
-    ephemeral self-hosted check, fix bounded failures, and merge only when green.
+11. Use the packet's exact `codex/*` branch and open a pull request. The owner-operated
+    verifier runs the packet's commands offline and reports the check `verify`. Fix
+    bounded failures, and merge only when that check is green.
+12. Add no GitHub Actions workflow. This repository has none, and `make zero-bill`
+    refuses one.
 
