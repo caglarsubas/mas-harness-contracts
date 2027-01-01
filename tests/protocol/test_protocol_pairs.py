@@ -37,8 +37,8 @@ PINNED = {
 }
 COUNTS = {"golden-traces": 145, "own-right-1": 150, "own-right-2": 191,
           "own-wrong": 415, "outside-traces": 138}
-# the pairs add no schema and no API, so the contract index keeps the bytes that it had before them
-INDEX = "c14814d5814b29a085a5d73ea4f2c468595c8b80272d952bcda4976ebc88d76d"
+# the pairs add no schema and no API, so none of their files stands in the contract index
+OWN = tuple(path.relative_to(ROOT).as_posix() for path in (PAGE, TABLES, FIXTURES, CHECKER))
 ROWS = {"N": 47, "O": 62, "A": 57}
 RULES = ["W%02d" % n for n in range(1, 43)]
 IMPORTS = {"__future__", "email.utils", "hashlib", "json", "pathlib", "re", "sys", "urllib.parse"}  # the checker's
@@ -582,8 +582,8 @@ class ProtocolPairTests(unittest.TestCase):
             name = path.relative_to(ROOT).as_posix()
             self.assertEqual(entries[name], {"path": name, "role": "DOCUMENTATION",
                                              "sha256": "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()})
-        index = (ROOT / "generated/contract-index.json").read_bytes()
-        self.assertEqual(hashlib.sha256(index).hexdigest(), INDEX)
+        index = [entry["path"] for entry in load_json(ROOT / "generated/contract-index.json")["entries"]]
+        self.assertEqual((bool(index), [name for name in index if name.startswith(OWN)]), (True, []))
         names = set()
         for node in ast.walk(ast.parse(CHECKER.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Import):

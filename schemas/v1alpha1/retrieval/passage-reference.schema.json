@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/passage-reference.schema.json",
+  "title": "PassageReference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourceId",
+    "documentVersion",
+    "passage",
+    "passageDigest"
+  ],
+  "properties": {
+    "sourceId": {
+      "$ref": "common.schema.json#/$defs/sourceId"
+    },
+    "documentVersion": {
+      "$ref": "common.schema.json#/$defs/documentVersion"
+    },
+    "passage": {
+      "$ref": "common.schema.json#/$defs/span"
+    },
+    "passageDigest": {
+      "$ref": "common.schema.json#/$defs/passageDigest"
+    }
+  }
+}

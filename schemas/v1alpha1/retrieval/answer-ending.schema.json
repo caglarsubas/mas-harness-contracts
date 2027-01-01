@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/answer-ending.schema.json",
+  "title": "AnswerEnding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ending",
+    "retryable"
+  ],
+  "properties": {
+    "ending": {
+      "$ref": "common.schema.json#/$defs/ending"
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/notAnsweredReason"
+    },
+    "references": {
+      "$ref": "common.schema.json#/$defs/references"
+    },
+    "showForSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "references",
+        "showForSeconds"
+      ],
+      "properties": {
+        "ending": {
+          "const": "ANSWERED"
+        },
+        "retryable": {
+          "const": false
+        },
+        "reason": false
+      }
+    },
+    {
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "ending": {
+          "const": "NOT_ANSWERED"
+        },
+        "references": false,
+        "showForSeconds": false
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "reason": {
+              "enum": [
+                "INDEX_UNAVAILABLE",
+                "INDEX_STALE",
+                "PERMISSION_UNAVAILABLE",
+                "MODEL_UNAVAILABLE",
+                "PASSAGE_SUPERSEDED",
+                "LAST_CHECK_UNAVAILABLE"
+              ]
+            },
+            "retryable": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "reason": {
+              "enum": [
+                "NO_MATCH",
+                "SEARCH_NOT_PERMITTED",
+                "BUDGET_EXHAUSTED",
+                "ANSWER_SOURCES_UNREADABLE"
+              ]
+            },
+            "retryable": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "ending": {
+          "const": "WITHHELD_AT_LAST_CHECK"
+        },
+        "retryable": {
+          "const": true
+        },
+        "reason": false,
+        "references": false,
+        "showForSeconds": false
+      }
+    }
+  ]
+}

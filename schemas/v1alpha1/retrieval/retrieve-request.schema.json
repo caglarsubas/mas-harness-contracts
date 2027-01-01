@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.planeon.ai/schemas/v1alpha1/retrieval/retrieve-request.schema.json",
+  "title": "RetrieveRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "question",
+    "topK"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "harness.planeon.ai/retrieve-request/v1alpha1"
+    },
+    "question": {
+      "$ref": "common.schema.json#/$defs/question"
+    },
+    "topK": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    }
+  }
+}
